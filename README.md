@@ -2,11 +2,11 @@
 
 <img src="src/Prism.png" width="96" alt="Prism">
 
-# Prism
+# Prism 10.0.0
 
-**简约图片查看器 · 轻量调色工具**
+**Studio 数字暗房 · BigScreen 大屏演示**
 
-<sub>打开快 · 切图快 · 调色准</sub>
+<sub>Windows x64 · 独立便携程序 · 本地处理</sub>
 
 [![CI](https://github.com/11ly322/Prism/actions/workflows/ci.yml/badge.svg)](https://github.com/11ly322/Prism/actions/workflows/ci.yml)
 [![Pages](https://github.com/11ly322/Prism/actions/workflows/pages.yml/badge.svg)](https://github.com/11ly322/Prism/actions/workflows/pages.yml)
@@ -15,12 +15,34 @@
 
 <div align="center">
 
-![version](https://img.shields.io/badge/version-9.16.1-3d7dff?style=flat-square)
-![platform](https://img.shields.io/badge/platform-Windows%20%7C%20macOS%20%7C%20Linux-2b2f36?style=flat-square)
-![python](https://img.shields.io/badge/python-3.9%2B-3776ab?style=flat-square&logo=python&logoColor=white)
+![version](https://img.shields.io/badge/version-10.0.0-b54435?style=flat-square)
+![platform](https://img.shields.io/badge/platform-Windows%20x64-2b2f36?style=flat-square)
+![python](https://img.shields.io/badge/python-3.12-3776ab?style=flat-square&logo=python&logoColor=white)
 ![license](https://img.shields.io/badge/license-MIT-3ddc84?style=flat-square)
 
 </div>
+
+## Prism 10.0.0 正式版
+
+[下载 Studio · EXE](https://github.com/11ly322/Prism/releases/download/v10.0.0/Prism-10.0.0-Studio-x64.exe) · [下载 BigScreen · EXE](https://github.com/11ly322/Prism/releases/download/v10.0.0/Prism-10.0.0-BigScreen-x64.exe) · [双端源码 · ZIP](https://github.com/11ly322/Prism/releases/download/v10.0.0/Prism-10.0.0-source.zip) · [SHA-256](https://github.com/11ly322/Prism/releases/download/v10.0.0/SHA256SUMS.txt)
+
+[发行说明](https://github.com/11ly322/Prism/releases/tag/v10.0.0) · [中文官网](https://11ly322.github.io/Prism/?lang=zh) · [English](https://11ly322.github.io/Prism/en/) · [日本語](https://11ly322.github.io/Prism/ja/) · [构建与使用](https://github.com/11ly322/Prism/tree/main/studio10)
+
+**Studio**：按 `R` 裁切，`E` 进入显影，按裁切范围自动测光。离线 AI 检测人脸，可分别调整磨皮、瑕疵、肤色、眼下、柔光和纹理。用 `Shift + F` 比较 24 款原创胶片风格，`Ctrl + S` 导出当前照片或选中帧，记住 JPEG 画质与保存位置。RAW 可导出 16 位 TIFF。
+
+**BigScreen**：双指缩放与平移，给照片或暂停帧添加标注。黑板与白板各支持 64 页，`Ctrl + N` 新建一页，`Ctrl + S` 导出当前画板。画板是会话临时数据，退出前请逐页保存。
+
+**设置与动效**：两款应用分别记住格式、JPEG 画质、PNG 压缩、长边上限、保存位置和文件名后缀。Studio 可按压胶片盒、展开包装详情，或拉起光线分布面板并滑动查看亮度区间。可在设置中关闭动效。
+
+两款应用均为 Windows x64 未签名便携版，可以和经典版并存。请先核对校验值。RAW 机型与压缩格式支持依赖 LibRaw。应用使用 Qt Quick，源码包内附依赖清单、模型及许可说明。
+
+---
+
+## Prism 9.16.1 经典版
+
+[旧版发布与下载](https://github.com/11ly322/Prism/releases/tag/v9.16.1) · [经典版帮助](https://11ly322.github.io/Prism/?lang=zh#classic)
+
+以下为 9.16.1 版本文档，含旧版插件、独立查看器、安装包及 macOS / Linux 源码预览说明，不适用于上面的 Prism 10。
 
 > **MIT 协议开源**，见 [LICENSE](LICENSE)。插件请只安装你信任的：它们以完整权限运行（[说明](docs/plugin-api.md)）。
 >
@@ -68,7 +90,7 @@ Prism 服务两种场景 ——
 
 ---
 
-## 下载
+## 下载经典版 9.16.1
 
 | 平台 | 文件 | 说明 |
 | :--- | :--- | :--- |

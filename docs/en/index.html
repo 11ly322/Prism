@@ -1,12 +1,11 @@
 <!DOCTYPE html>
-<html lang="en" data-ver="9.16.1">
+<html lang="en" data-ver="10.0.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prism — a minimalist image viewer</title>
-<meta name="description-x" content="i18n">
-<meta name="description" content="Prism is a minimalist image viewer with JPEG, PNG, WebP, TIFF and Nikon NEF support, built-in curves, HSL, local filters and a plugin system.">
-<meta name="theme-color" content="#0b0c0e">
+<title>Prism 10.0.0 — Studio photo editor & BigScreen presentations</title>
+<meta name="description" content="Develop RAW files and retouch portraits in Studio. Present photos and annotate them in BigScreen. Two standalone apps for Windows.">
+<meta name="theme-color" content="#141414">
 <link rel="canonical" href="https://11ly322.github.io/Prism/en/">
 <link rel="alternate" hreflang="zh-Hans" href="https://11ly322.github.io/Prism/">
 <link rel="alternate" hreflang="en" href="https://11ly322.github.io/Prism/en/">
@@ -15,16 +14,16 @@
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://11ly322.github.io/Prism/en/">
 <meta property="og:locale" content="en_US">
-<meta property="og:description" content="Prism is a minimalist image viewer with JPEG, PNG, WebP, TIFF and Nikon NEF support, built-in curves, HSL, local filters and a plugin system.">
+<meta property="og:description" content="Develop RAW files and retouch portraits in Studio. Present photos and annotate them in BigScreen. Two standalone apps for Windows.">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Prism — a minimalist image viewer">
-<meta name="twitter:description" content="Prism is a minimalist image viewer with JPEG, PNG, WebP, TIFF and Nikon NEF support, built-in curves, HSL, local filters and a plugin system.">
+<meta name="twitter:title" content="Prism 10.0.0 — Studio photo editor & BigScreen presentations">
+<meta name="twitter:description" content="Develop RAW files and retouch portraits in Studio. Present photos and annotate them in BigScreen. Two standalone apps for Windows.">
 
 <link rel="icon" href="../Prism.ico" sizes="any">
 <link rel="shortcut icon" href="../Prism.ico">
 <link rel="apple-touch-icon" href="../Prism.png">
-<meta property="og:title" content="Prism — a minimalist image viewer">
-<meta property="og:image" content="Prism.png">
+<meta property="og:title" content="Prism 10.0.0 — Studio photo editor & BigScreen presentations">
+<meta property="og:image" content="https://11ly322.github.io/Prism/shots/edition-04.webp">
 <style>
   :root{--bg:#0b0c0e;--fg:#eceef2;--dim:#8b919c;--line:#1e2127;--accent:#3d7dff;--code:#7fe0a8}
   *{box-sizing:border-box;margin:0;padding:0}
@@ -229,134 +228,97 @@
   section.open .fold-body{display:block}
   section.open .fold-head{color:var(--dim)}
   .fold-body>h3:first-child{margin-top:0}
-  .alpha10{padding:26px;margin:18px 0 38px;background:#191919;border:1px solid #383838;border-radius:8px;scroll-margin-top:92px}
-  .alpha10 h2{font-size:clamp(23px,3vw,32px);line-height:1.25;margin:10px 0}
-  .alpha10 small{color:#ff806e;letter-spacing:2px;font-weight:600}
-  .alpha10 p{font-size:14px;line-height:1.65;color:#c5c5c5;margin:9px 0 15px}
-  .alpha10 a{color:#eee;text-underline-offset:4px;font-size:14px}
-  .alpha10 .editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:21px}
-  .alpha10 article{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
-  .alpha10 article a:first-child{width:100%}.alpha10 img{width:100%;height:auto;display:block;border-radius:4px}
-  .alpha10 h3{margin:14px 0 0;font-size:20px}.alpha10 .get{margin-top:auto;background:#efefed;color:#151515;padding:9px 13px;text-decoration:none;border-radius:4px;font-weight:600}
-  .alpha10 .get:hover{background:#ffb3a5}.alpha10 .links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;padding-top:16px;border-top:1px solid #414141}
-  @media(max-width:700px){.alpha10{padding:16px}.alpha10 .editions{grid-template-columns:1fr}}
+  :root{--lbl-open:"Show";--lbl-close:"Hide"}
 </style>
+<link rel="stylesheet" href="../darkroom.css">
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"SoftwareApplication",
- "name":"Prism","applicationCategory":"MultimediaApplication",
- "operatingSystem":"Windows 10, Windows 11",
- "softwareVersion":"9.16.1",
- "offers":{"@type":"Offer","price":"0","priceCurrency":"CNY"},
- "url":"https://11ly322.github.io/Prism/",
- "downloadUrl":"https://github.com/11ly322/Prism/releases",
- "description":"Prism is a minimalist image viewer supporting NEF, curves, HSL, local filters and plugins."}
+[
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Prism Studio",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows x64",
+    "softwareVersion": "10.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://11ly322.github.io/Prism/en/",
+    "downloadUrl": "https://github.com/11ly322/Prism/releases/download/v10.0.0/Prism-10.0.0-Studio-x64.exe"
+  },
+  {
+    "@context": "https://schema.org",
+    "@type": "SoftwareApplication",
+    "name": "Prism BigScreen",
+    "applicationCategory": "MultimediaApplication",
+    "operatingSystem": "Windows x64",
+    "softwareVersion": "10.0.0",
+    "offers": {
+      "@type": "Offer",
+      "price": "0",
+      "priceCurrency": "USD"
+    },
+    "url": "https://11ly322.github.io/Prism/en/",
+    "downloadUrl": "https://github.com/11ly322/Prism/releases/download/v10.0.0/Prism-10.0.0-BigScreen-x64.exe"
+  }
+]
 </script>
 </head>
 <body>
-<a class="skip" href="#ui">Skip to content</a>
+<a class="skip" href="#download">Download</a>
 <div class="top"><div class="topin">
-  <a class="brand" href=".././"><img src="../Prism.png" alt=""><b>Prism</b><i>9.16.1</i></a>
-  <nav class="menu" aria-label="主导航">
-    <div class="mi"><a href="#features">Product</a>
-      <div class="sub">
-        <span class="gh">Overview</span>
-        <a href="#features">Features</a>
-        <a href="#demo">Color demo</a>
-        <a href="#gallery">Gallery</a>
-        <div class="sub2"><a href="#plugins">Plugins</a>
-          <div class="lvl3">
-            <a href="#plugins">Using plugins</a>
-            <a href="#plugins">Write a plugin</a>
-            <a href="#plugins">Sample plugins</a>
-          </div>
-        </div>
-        <span class="sp"></span>
-        <a href="#docs">Documentation</a>
-      </div>
-    </div>
-    <div class="mi"><a href="#demo">Demo</a></div>
-    <div class="mi"><a href="#gallery">Gallery</a></div>
-    <div class="mi"><a href="#ui">Interface</a></div>
-    <div class="mi"><a href="#beauty">Portrait</a></div>
-    <div class="mi"><a href="#plugins">Plugins</a>
-      <div class="sub">
-        <a href="#plugins">How it works</a>
-        <a href="#plugins">Write a plugin</a>
-        <a href="#plugins">12 built in</a>
-      </div>
-    </div>
-    <div class="mi"><a href="#bigscreen">Large screen</a></div>
-    <div class="mi"><a href="../plugin-guide.en.html">Docs</a>
-      <div class="sub">
-        <a href="../plugin-guide.en.html">Plugin guide</a>
-        <a href="../plugin-api.en.html">Plugin API</a>
-      </div>
-    </div>
-    <a class="toplink" href="https://afdian.com/a/pis01" target="_blank" rel="noopener">❤ Support me</a>
-    <div class="mi"><a href="#download">Download</a>
-      <div class="sub">
-        <span class="gh">Windows</span>
-        <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Setup-9.16.1.exe" download><span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:11px;background:#2f7d32;color:#fff">Full</span>Full version <i>40.7 MB</i></a>
-        <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Viewer-Setup-9.16.1.exe" download>Viewer (installer) <i>40.6 MB</i></a>
-        <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-Setup-9.16.1.exe" download>Large screen <i>40.6 MB</i></a>
-        <span class="gh">Other platforms</span>
-        <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-macOS-9.16.1.zip" download><span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:11px;background:#8a6d1f;color:#fff">Source preview</span>macOS <i>Run from source</i></a>
-        <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Linux-9.16.1.zip" download><span style="display:inline-block;margin-left:6px;padding:1px 6px;border-radius:6px;font-size:11px;background:#8a6d1f;color:#fff">Source preview</span>Linux <i>Run from source</i></a>
-        <span class="sp"></span>
-        <a href="#docs">Documentation</a>
-        <a href="#verify">Certificate & checksum</a>
-      </div>
-    </div>
-  </nav>
-  <div class="langs" role="group" aria-label="语言">
-    <button data-lang-btn="zh" onclick="location.href='../index.html'">中文</button>
-    <button data-lang-btn="en" class="on" onclick="location.href='../en/index.html'">EN</button>
-    <button data-lang-btn="ja" onclick="location.href='../ja/index.html'">日本語</button>
-  </div>
+  <a class="brand" href="#download"><img src="../Prism.png" alt=""><b>Prism</b><i>10.0.0</i></a>
+  <nav class="menu"><a href="#studio">Studio</a><a href="#stage">BigScreen</a><a href="#classic">Classic 9</a><a href="https://github.com/11ly322/Prism">GitHub</a></nav>
+  <nav class="langs" aria-label="Language"><a lang="zh-CN" href="../index.html?lang=zh">中文</a><a lang="en" href="../en/index.html" aria-current="page">EN</a><a lang="ja" href="../ja/index.html">日本語</a></nav>
 </div></div>
 
 <div class="wrap">
-  <header>
-    <div class="eyebrow">Windows 10/11 · Single file · No runtime needed · NEF support</div>
-    <h1>Built for viewing<br>a minimalist image viewer</h1>
-    <p class="lead">Opens fast, switches fast, grades accurately. Supports Nikon NEF and common formats, with curves, HSL and local filters built in — extensible with plugins.</p>
-    <div class="cta">
-      <div class="spl">
-        <a class="btn" href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Setup-9.16.1.exe" download>Download full version</a>
-        <button class="caret" aria-label="更多版本">▾</button>
-        <div class="opts">
-          <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Setup-9.16.1.exe" download><i>40.7 MB</i><b>Windows full</b><span>Installer · with editing and plugins</span></a>
-          <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Viewer-Setup-9.16.1.exe" download><i>40.6 MB</i><b>Windows viewer</b><span>Installer · viewing only, same setup</span></a>
-          <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-macOS-9.16.1.zip" download><i>256 KB</i><b>macOS</b><span>Run from source · Python 3</span></a>
-          <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Linux-9.16.1.zip" download><i>256 KB</i><b>Linux</b><span>Run from source · with desktop entry</span></a>
+  <header id="download" class="edition">
+    <div class="hero">
+      <div>
+        <div class="plate">10.0.0 · Stable release &nbsp; / &nbsp; WINDOWS x64</div>
+        <h1>Prism <span>10</span></h1>
+        <p class="lead">Develop RAW files and retouch portraits in Studio. Present photos and annotate them in BigScreen. Two standalone apps for Windows.</p>
+        <div class="downloads">
+          <a class="get" href="https://github.com/11ly322/Prism/releases/download/v10.0.0/Prism-10.0.0-Studio-x64.exe" aria-label="Download Studio 10.0.0 EXE">Get Studio</a>
+          <a class="get secondary" href="https://github.com/11ly322/Prism/releases/download/v10.0.0/Prism-10.0.0-BigScreen-x64.exe" aria-label="Download BigScreen 10.0.0 EXE">Get BigScreen</a>
         </div>
+        <div class="sources"><a href="https://github.com/11ly322/Prism/releases/tag/v10.0.0">Release notes</a><a href="https://github.com/11ly322/Prism/releases/download/v10.0.0/Prism-10.0.0-source.zip">Source ZIP</a><a href="https://github.com/11ly322/Prism/releases/download/v10.0.0/SHA256SUMS.txt">SHA-256</a></div>
       </div>
-      <div class="meta">Version 9.16.1<br>40.7 MB · Windows 10/11 64 位</div>
+      <figure id="lab">
+        <div class="legend"><b>FILM LAB &nbsp; / &nbsp; <output for="split">Golden 200</output></b><span>Original</span></div>
+        <div class="film">
+          <img src="../shots/shot-original.webp" width="1000" height="625" alt="Original">
+          <img class="print" src="../shots/edition-04.webp" width="1000" height="625" alt="Golden 200">
+          <div class="needle" aria-hidden="true"></div>
+          <input id="split" type="range" min="0" max="100" value="54" aria-label="Drag to compare film and original">
+        </div>
+        <div class="film-picker">
+          <button aria-pressed="true" data-print="../shots/edition-04.webp">Golden 200</button>
+          <button aria-pressed="false" data-print="../shots/edition-07.webp">Cinema 500T</button>
+          <button aria-pressed="false" data-print="../shots/edition-23.webp">Noir 1600</button>
+        </div>
+        <figcaption>Drag to compare film and original · <a href="../shots/film24.webp">All 24 looks</a> · <a href="https://picsum.photos/">Lorem Picsum</a></figcaption>
+      </figure>
     </div>
-    <p class="plats"><b>All downloads</b>
-      <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Setup-9.16.1.exe" download>Windows full</a><em>40.7 MB</em>
-      <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Viewer-Setup-9.16.1.exe" download>Windows viewer</a><em>40.6 MB</em>
-      <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-Setup-9.16.1.exe" download>Windows large screen</a><em>40.6 MB</em>
-      <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-macOS-9.16.1.zip" download>macOS</a><em>256 KB</em>
-      <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Linux-9.16.1.zip" download>Linux</a><em>256 KB</em>
-    </p>
+    <div class="products">
+      <article id="studio"><small>01 &nbsp; / &nbsp; STUDIO</small><h2>Digital darkroom</h2>
+        <p><b>Frame and grade.</b> Press <kbd>R</kbd> to crop or <kbd>E</kbd> to develop. Auto exposure meters the crop. Compare 24 film looks with <kbd>Shift + F</kbd> and export RAW as 16-bit TIFF.</p>
+        <p><b>Offline AI portraits.</b> Face detection runs locally. Fine-tune skin smoothing, blemish reduction, evenness, under-eye lines, soft light and texture retention. Photos stay on your device.</p>
+        <p><b>Saved export settings.</b> Keep your JPEG quality and output folder between sessions. Press <kbd>Ctrl + S</kbd> to export a photo or selected frame.</p>
+      </article>
+      <article id="stage"><small>02 &nbsp; / &nbsp; BIGSCREEN</small><h2>Photo presentations</h2>
+        <p><b>Draw on a photo.</b> Pan and zoom with two fingers. Add arrows, lines and ellipses to a photo or paused frame, then save the annotated image as PNG or JPEG.</p>
+        <p><b>Separate boards.</b> Use up to 64 pages each on the blackboard and whiteboard. Add a page with <kbd>Ctrl + N</kbd> and undo strokes independently on each page.</p>
+        <p><b>Save the page.</b> Press <kbd>Ctrl + S</kbd> to save the full board at up to 3840 px on the long edge, without controls. Boards are temporary. Export each page before closing.</p>
+      </article>
+    </div>
+    <details><summary>How do I set export quality and destination?</summary><p>In either app, choose the preferred format, JPEG quality, PNG compression, size limit and filename suffix. Save to the last folder, the source folder or a folder you choose. Studio keeps 16-bit TIFF at the full cropped resolution.</p></details>
+    <details><summary>Where can I try the new interactions?</summary><p>In Studio, press a film box to tilt it in the light, or expand it for a closer look. Pull up the luminance panel and slide across the graph. The cursor snaps to the nearest range as the digits roll. Turn off motion in Settings for a quieter interface.</p></details>
+    <p class="note">Both EXEs are portable and unsigned. Check SHA-256 after downloading. RAW camera and compression support depends on LibRaw.</p>
   </header>
-
-  <section id="alpha10" class="alpha10" aria-labelledby="alpha-heading">
-    <small>PRISM 10 &nbsp; / &nbsp; ALPHA</small><h2 id="alpha-heading">A darkroom and a presentation screen</h2>
-    <p>Windows x64 · Portable, unsigned prerelease. Runs alongside 9.16.1. Back up your edit library first.</p>
-    <div class="editions">
-      <article><a href="../shots/studio6.webp"><img src="../shots/studio6.webp" alt="Prism 10 Studio Alpha 6" width="1600" height="925" loading="lazy" decoding="async"></a>
-        <h3>Studio Alpha 6</h3><p>Develop RAW and export 16-bit TIFF. Press Shift + F to compare 24 film looks, adjust format, grain and push/pull, then apply the recipe to selected photos.</p>
-        <a class="get" href="https://github.com/11ly322/Prism/releases/download/v10.0.0-alpha.6/Prism-10-Studio-Alpha6-Lab-x64.exe" aria-label="Download Studio Alpha 6">Download · EXE · 109.2 MiB</a></article>
-      <article><a href="../shots/stage5.webp"><img src="../shots/stage5.webp" alt="Prism 10 BigScreen Alpha 5" width="1600" height="928" loading="lazy" decoding="async"></a>
-        <h3>BigScreen Alpha 5</h3><p>Pan and zoom with two fingers or switch to a blackboard or whiteboard. Draw lines, arrows and ellipses. Export the annotated frame to PNG or JPEG.</p>
-        <a class="get" href="https://github.com/11ly322/Prism/releases/download/v10.0.0-alpha.6/Prism-10-BigScreen-Alpha5-Lab-x64.exe" aria-label="Download BigScreen Alpha 5">Download · EXE · 78.1 MiB</a></article>
-    </div>
-    <div class="links"><a href="../shots/film24.webp">Compare 24 film looks</a>
-      <a href="https://github.com/11ly322/Prism/releases/tag/v10.0.0-alpha.6">Release notes</a><a href="https://github.com/11ly322/Prism/releases/download/v10.0.0-alpha.6/Prism-10-Studio6-BigScreen5-source.zip">Source for both apps</a>
-      <a href="https://github.com/11ly322/Prism/releases/download/v10.0.0-alpha.6/SHA256SUMS.txt">SHA-256</a><a href="#download">Stable downloads ↓</a></div>
-  </section>
 
   <section id="support" class="support">
     <div class="sup-card">
@@ -368,13 +330,18 @@
     </div>
   </section>
 
-  <details class="blk" open>
-    <summary>Interface & demo</summary>
+  <div id="classic" class="classic">
+    <small>ARCHIVE &nbsp; / &nbsp; 9.16.1</small><h2>Prism 9.16.1 · Classic</h2>
+    <p>Need the legacy viewer, plugins or source previews for macOS and Linux? The downloads and guides below apply only to Prism Classic.</p>
+    <a href="https://github.com/11ly322/Prism/releases/tag/v9.16.1">Download 9.16.1</a><a href="#docs">Classic help</a><a href="../plugin-guide.en.html">Plugin guide</a>
+  </div>
+  <details class="blk">
+    <summary>9.16.1 · Interface & demo</summary>
   <section id="ui">
     <h2>Real screenshots</h2>
     <div class="ui">
       <figure>
-        <img src="../shots/ui-viewer-en.webp" alt="纯看图模式" decoding="async" width="1100" height="642" fetchpriority="high">
+        <img src="../shots/ui-viewer-en.webp" alt="纯看图模式" decoding="async" width="1100" height="642" loading="lazy">
         <figcaption><b>Viewer only</b>Hide the panel and it becomes a viewer: the photo centered, resolution and size in the status bar.</figcaption>
       </figure>
       <figure>
@@ -418,8 +385,8 @@
 
   </details>
 
-  <details class="blk" open>
-    <summary>Large-screen / kiosk edition</summary>
+  <details class="blk">
+    <summary>9.16.1 · Large-screen / kiosk edition</summary>
   <section id="bigscreen">
     <h2>Large-screen / kiosk edition</h2>
     <p class="lead">Viewer only, no shortcuts, bottom toolbar. New two-finger zoom, three brush sizes and area eraser; the window fills the work area on startup so the bottom bar and Exit stay on screen — built for showrooms, meeting rooms, touch screens and long-running displays.</p>
@@ -440,12 +407,12 @@
     </table>
     <p class="lead">The toolbar adapts to the available width. Look under More for rotation, slideshow and grid. Check zoom gestures on your device before presenting. Changing images clears annotations.</p>
     <p style="margin-top:18px"><a class="btn" href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-Setup-9.16.1.exe">Large Screen installer · 9.16.1</a> &nbsp; <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-9.16.1.zip">Portable ZIP</a></p>
-    <p class="cap"><a href="#alpha10">Explore both Windows previews → Studio Alpha 6 / BigScreen Alpha 5</a></p>
+    <p class="cap"><a href="#download">↑ Prism 10.0.0 · Download</a></p>
   </section>
   </details>
 
-  <details class="blk" open>
-    <summary>Features & portrait</summary>
+  <details class="blk">
+    <summary>9.16.1 · Features & portrait</summary>
   <section id="features">
     <h2>Highlights</h2>
     <table>
@@ -499,8 +466,8 @@
 
   </details>
 
-  <details class="blk" open>
-    <summary>Plugin extension</summary>
+  <details class="blk">
+    <summary>9.16.1 · Plugin extension</summary>
   <section id="plugins">
     <h2>Plugins</h2>
     <p class="cap" style="margin-top:0;margin-bottom:16px">A plugin is just a Python file. Drop it into plugins/ next to the program and hit Rescan — no registration, no restart.</p>
@@ -515,8 +482,8 @@
 
   </details>
 
-  <details class="blk" open>
-    <summary>Documentation</summary>
+  <details class="blk">
+    <summary>9.16.1 · Documentation</summary>
   <section id="docs">
     <h2>Documentation</h2>
 
@@ -597,11 +564,11 @@
 
   </details>
 
-  <details class="blk" open>
-    <summary>Download, verification & FAQ</summary>
-  <section id="download">
+  <details class="blk">
+    <summary>9.16.1 · Download, verification & FAQ</summary>
+  <section id="classic-download">
     <h2>Download & install</h2>
-    <p class="cap"><a href="#alpha10">Explore both Windows previews → Studio Alpha 6 / BigScreen Alpha 5</a></p>
+    <p class="cap"><a href="#download">↑ Prism 10.0.0 · Download</a></p>
     <table>
       <tr><td class="grp" colspan="2">Windows</td></tr>
       <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Setup-9.16.1.exe" download>Full installer</a></td>
@@ -664,7 +631,7 @@
   </details>
 
   <footer>
-    <div>Prism 9.16.1 · minimalist image viewer · <a href="https://github.com/11ly322/Prism/blob/main/CHANGELOG.md" style="color:inherit;text-decoration:underline">Full changelog</a> · <a href="https://afdian.com/a/pis01" target="_blank" rel="noopener">Afdian</a></div>
+    <div><a href="#download">Prism 10.0.0</a> · Classic 9.16.1 · minimalist image viewer · <a href="https://github.com/11ly322/Prism/blob/v9.16.1/CHANGELOG.md" style="color:inherit;text-decoration:underline">Full changelog</a> · <a href="https://afdian.com/a/pis01" target="_blank" rel="noopener">Afdian</a></div>
     <div><a href="#docs">Documentation</a></div>
   </footer>
 </div>
@@ -679,7 +646,7 @@
     (function (b) {
       var title = (b.querySelector('summary') || {}).textContent || ('b' + i);
       title = title.trim();
-      if (state[title] === false) { b.removeAttribute('open'); }
+      if (state[title] === true) { b.setAttribute('open', ''); }
       b.addEventListener('toggle', function () {
         state[title] = b.hasAttribute('open');
         try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
@@ -721,9 +688,9 @@
   box.tabIndex = 0;
 })();
 </script>
-<script src="../i18n.js"></script>
 
-<button class="totop" id="totop" aria-label="回到顶部" title="回到顶部">↑</button>
+
+<button class="totop" id="totop" aria-label="Back to top" title="Back to top">↑</button>
 <script>
 /* 回到顶部 + 导航高亮 + 首次访问按浏览器语言选择 */
 (function(){
@@ -732,7 +699,7 @@
     window.addEventListener('scroll', function(){
       btn.classList.toggle('show', window.scrollY > 700);
     }, {passive: true});
-    btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'smooth'}); });
+    btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'auto'}); });
   }
   var links = document.querySelectorAll('nav.menu a[href^="#"]');
   if (!links.length || !('IntersectionObserver' in window)) { return; }
@@ -755,5 +722,6 @@
   for (var id in map) { io.observe(document.getElementById(id)); }
 })();
 </script>
+<script src="../darkroom.js"></script>
 </body>
 </html>

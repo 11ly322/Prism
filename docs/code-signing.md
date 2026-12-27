@@ -2,6 +2,8 @@
 
 # 代码签名（Windows）
 
+> Prism 10.0.0 的 Studio 与 BigScreen 是未签名的 Windows x64 便携 EXE。请对照正式发布页的 SHA256SUMS.txt 验证下载。下文安装包和签名脚本说明仅适用于经典版。 [v10.0.0](https://github.com/11ly322/Prism/releases/tag/v10.0.0)
+
 **现状**：安装包没有代码签名，所以 Windows SmartScreen 会提示「未知发布者」。
 这不是 bug，需要一张代码签名证书；本文说明买什么、怎么接到发布脚本里。
 

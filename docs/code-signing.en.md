@@ -2,6 +2,8 @@
 
 # Code signing (Windows)
 
+> Prism 10.0.0 Studio and BigScreen are unsigned Windows x64 portable executables. Compare downloads with SHA256SUMS.txt on the release page. Installer and signing scripts below apply only to the classic edition. [v10.0.0](https://github.com/11ly322/Prism/releases/tag/v10.0.0)
+
 **Status**: release builds are unsigned, so Windows SmartScreen shows “Unknown publisher”.
 That is not a bug — it needs a code-signing certificate. This page explains what to buy and
 how the release script already wires it up.

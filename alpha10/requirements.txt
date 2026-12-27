@@ -1,0 +1,6 @@
+PySide6-Essentials==6.9.3
+Pillow==11.3.0
+PyInstaller==6.16.0
+rawpy==0.28.0
+numpy==2.5.5
+tifffile==2026.12.12

@@ -1,0 +1,318 @@
+{
+  "rawpy": "0.28.0",
+  "libraw": "0.22.2",
+  "tests": "Studio and BigScreen load; Studio 16-bit TIFF roundtrip after -0.25 EV. levels: unique RGB values at stride 3. DNG is synthetic.",
+  "samples": [
+    {
+      "file": "渐变 test.dng",
+      "size": [
+        512,
+        320
+      ],
+      "preview": [
+        512,
+        320
+      ],
+      "capture": "",
+      "levels": [
+        608,
+        325,
+        389
+      ]
+    },
+    {
+      "file": "Canon-Rebel-XT.CR2",
+      "size": [
+        2314,
+        3474
+      ],
+      "preview": [
+        1998,
+        3000
+      ],
+      "capture": "ISO 100   10 mm   f/5.6   1/640 s",
+      "levels": [
+        13991,
+        17333,
+        29840
+      ],
+      "camera": "Canon EOS Digital Rebel XT",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/1230/nice/Canon%20-%20EOS%20Digital%20Rebel%20XT%20-%20RAW%20%283%3A2%29.CR2",
+      "sha256": "4b47ba27c0090efa091aaf99babc76d9a3e6f6f121b443d6c58c3ce7275cd770",
+      "bytes": 7456886,
+      "rgb16_shape": [
+        3474,
+        2314,
+        3
+      ]
+    },
+    {
+      "file": "Fujifilm-S5500.RAF",
+      "size": [
+        2304,
+        1734
+      ],
+      "preview": [
+        2304,
+        1734
+      ],
+      "capture": "ISO 100   7.5 mm   f/5.6   1/5 s",
+      "levels": [
+        42137,
+        42002,
+        41245
+      ],
+      "camera": "Fujifilm FinePix S5500",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/1769/nice/Fujifilm%20-%20FinePix%20S5500%20-%204%3A3.RAF",
+      "sha256": "92a947758829686f0a0c662d160a7b8319099cc405a0e4bf90e1fd61c47b2b69",
+      "bytes": 8498640,
+      "rgb16_shape": [
+        1734,
+        2304,
+        3
+      ]
+    },
+    {
+      "file": "Nikon-D2H.NEF",
+      "size": [
+        2482,
+        1648
+      ],
+      "preview": [
+        2482,
+        1648
+      ],
+      "capture": "ISO 200   28 mm   f/8.0   1/500 s",
+      "levels": [
+        43711,
+        41205,
+        40929
+      ],
+      "camera": "Nikon D2H",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/5227/nice/Nikon%20-%20D2H%20-%2012bit%2012bit%20compressed%20%28Lossy%20%28type%201%29%29%20%283%3A2%29.NEF",
+      "sha256": "155edb938f884ea7372ce98d4ff5f965c3e413b43b95bc9923da6e92082cf914",
+      "bytes": 3236017,
+      "rgb16_shape": [
+        1648,
+        2482,
+        3
+      ]
+    },
+    {
+      "file": "Sony-ILCE-7S.ARW",
+      "size": [
+        2784,
+        1872
+      ],
+      "preview": [
+        2784,
+        1872
+      ],
+      "capture": "ISO 400   1/250 s",
+      "levels": [
+        34989,
+        30193,
+        24559
+      ],
+      "camera": "Sony ILCE-7S",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/1582/nice/Sony%20-%20ILCE-7S%20-%2014bit%2014bit%20compressed%20%283%3A2%29.ARW",
+      "sha256": "a35ebb2fbec929daa5beb20d1ce5c15a8aac7b1a7a231455387f3df8a7442e07",
+      "bytes": 6160384,
+      "rgb16_shape": [
+        1872,
+        2784,
+        3
+      ]
+    },
+    {
+      "file": "Canon-R6.CR3",
+      "size": [
+        3407,
+        2271
+      ],
+      "preview": [
+        3000,
+        2000
+      ],
+      "capture": "ISO 100   200 mm   f/25.0   1/4 s",
+      "levels": [
+        22170,
+        22896,
+        24464
+      ],
+      "camera": "Canon EOS R6",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/4659/nice/Canon%20-%20EOS%20R6%20-%203%3A2.CR3",
+      "sha256": "74abb0a113d075ad9887a058082f40dd2a938c4813a08474d82356f11a027778",
+      "cfa_shape": [
+        2,
+        2
+      ],
+      "bytes": 5273174,
+      "rgb16_shape": [
+        2271,
+        3407,
+        3
+      ]
+    },
+    {
+      "file": "Fujifilm-X-T30-II.RAF",
+      "size": [
+        6246,
+        4170
+      ],
+      "preview": [
+        3000,
+        2003
+      ],
+      "capture": "ISO 160   55 mm   f/4.0   1/480 s",
+      "levels": [
+        43500,
+        43032,
+        42407
+      ],
+      "camera": "Fujifilm X-T30 II",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/5064/nice/Fujifilm%20-%20X-T30%20II%20-%2014bit%2014bit%20compressed%20%283%3A2%29.RAF",
+      "sha256": "5e2678038377cc7f146ceb7693c08535fa1af162cec705d06b0446c3d3017d47",
+      "cfa_shape": [
+        6,
+        6
+      ],
+      "bytes": 19409712,
+      "rgb16_shape": [
+        4170,
+        6246,
+        3
+      ]
+    },
+    {
+      "file": "Nikon-Z5.NEF",
+      "size": [
+        6040,
+        4032
+      ],
+      "preview": [
+        3000,
+        2003
+      ],
+      "capture": "ISO 360   50 mm   f/1.8   1/640 s",
+      "levels": [
+        35375,
+        34644,
+        34452
+      ],
+      "camera": "Nikon Z 5",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/4138/nice/Nikon%20-%20Z%205%20-%2012bit%2012bit%20compressed%20%28Lossy%20%28type%202%29%29%20%283%3A2%29.NEF",
+      "sha256": "d893b6f7e7d2c0aa7d4b016a559bf0d9af440c9ec7486119085c2b2368c7a2a4",
+      "cfa_shape": [
+        2,
+        2
+      ],
+      "bytes": 22183585,
+      "rgb16_shape": [
+        4032,
+        6040,
+        3
+      ]
+    },
+    {
+      "file": "Olympus-E3.ORF",
+      "size": [
+        3720,
+        2800
+      ],
+      "preview": [
+        3000,
+        2258
+      ],
+      "capture": "ISO 100   12 mm   f/11.0   1/100 s",
+      "levels": [
+        35997,
+        30824,
+        29669
+      ],
+      "camera": "Olympus E-3",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/1803/nice/Olympus%20-%20E-3%20-%2016bit%20%284%3A3%29.ORF",
+      "sha256": "ba4605bbd9fe9b77971da444bcdb1698904c0ad4ebdf9dd42dd45ab255f3f6d4",
+      "cfa_shape": [
+        2,
+        2
+      ],
+      "bytes": 9664842,
+      "rgb16_shape": [
+        2800,
+        3720,
+        3
+      ]
+    },
+    {
+      "file": "Panasonic-LX7.RW2",
+      "size": [
+        1840,
+        1384
+      ],
+      "preview": [
+        1840,
+        1384
+      ],
+      "capture": "ISO 80   17.7 mm   f/4.0   1/400 s",
+      "levels": [
+        24908,
+        25789,
+        26786
+      ],
+      "camera": "Panasonic DMC-LX7",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/7009/nice/Panasonic%20-%20DMC-LX7%20-%204%3A3.RW2",
+      "sha256": "1e4ece67069fb8cb8dc63993386567fd42688df63da214ecaa9615d20ec74987",
+      "cfa_shape": [
+        2,
+        2
+      ],
+      "bytes": 3728896,
+      "rgb16_shape": [
+        1384,
+        1840,
+        3
+      ]
+    },
+    {
+      "file": "Pentax-K10D.PEF",
+      "size": [
+        3896,
+        2616
+      ],
+      "preview": [
+        3000,
+        2014
+      ],
+      "capture": "ISO 100   70 mm   f/5.0   1/250 s",
+      "levels": [
+        37516,
+        37488,
+        39017
+      ],
+      "camera": "Pentax K10D",
+      "license": "https://creativecommons.org/publicdomain/zero/1.0/",
+      "url": "https://raw.pixls.us/getfile.php/2239/nice/Pentax%20-%20K10D%20-%2012bit%2012bit%20compressed%20%283%3A2%29.PEF",
+      "sha256": "e35ae4154a468be3154f5f462e884ba5941f010d3e8f23d347fbec14809f44d3",
+      "cfa_shape": [
+        2,
+        2
+      ],
+      "bytes": 9561139,
+      "rgb16_shape": [
+        2616,
+        3896,
+        3
+      ]
+    }
+  ]
+}

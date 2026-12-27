@@ -17,7 +17,7 @@ engine.rootContext().setContextProperty('stocks',list(FILM_NAMES))
 engine.loadData('''import QtQuick
 Window {
     width: 1080; height: 760; visible: true; color: '#151618'
-    title: 'Prism 10.0.0   /   Motion • 01 03 07 08'
+    title: 'Prism 10.0.1   /   Motion • 01 03 07 08'
     property bool effects: true
     property int chosen: 0
     property int hovered: 0

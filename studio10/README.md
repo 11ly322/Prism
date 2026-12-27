@@ -1,4 +1,28 @@
-# Prism 10.0.0 Studio / BigScreen · Industrial Darkroom · Windows x64
+# Prism 10.0.1 Studio / BigScreen · Industrial Darkroom · Windows x64
+
+**[下载 Windows x64 安装包（推荐）](https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-Setup-x64.exe)**
+
+[Studio 便携版 · EXE](https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-Studio-x64.exe) · [BigScreen 便携版 · EXE](https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-BigScreen-x64.exe) · [双端源码 · ZIP](https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-source.zip) · [SHA-256](https://github.com/11ly322/Prism/releases/download/v10.0.1/SHA256SUMS.txt)
+
+## 安装与升级
+
+**Studio 用于修图，BigScreen 用于大屏演示。** 安装包可选任一应用或两款同时安装。与 9.16.1 经典版可共存，不需要安装 Python。安装包和两个便携 EXE 均未签名，请使用 PowerShell 的 `Get-FileHash` 对照发布页的 `SHA256SUMS.txt` 核验下载。
+
+1. 保存工作并自行退出 Studio 和 BigScreen，再安装或升级。若使用临时画板，请先导出需要保留的页面。
+2. 安装到当前用户，无需管理员权限。默认目录为 `%LOCALAPPDATA%\Programs\Prism10`，也可选择其他有写入权限的目录。
+3. 按需创建开始菜单或桌面快捷方式。安装模式支持登记卸载项和图片「打开方式」；如需更改默认应用，请在 Windows「设置 → 应用 → 默认应用」中确认。卸载请使用 Windows 设置中的应用列表。
+4. 不希望安装程序登记注册表时，请选择「仅解压」，或直接下载单个应用的便携 EXE。此选项不改变应用运行时的偏好和照片编辑记录保存位置。
+
+### 静默部署
+
+在安装包所在目录打开命令提示符。以下两个命令分别演示静默安装 Studio 和仅解压两款应用：
+
+```bat
+Prism-10.0.1-Setup-x64.exe /S /Studio /NoDesktop /NoStartMenu
+Prism-10.0.1-Setup-x64.exe /S --portable /Studio /BigScreen /Dir="%USERPROFILE%\Prism Portable"
+```
+
+`/S` 静默安装，`/S --portable` 静默解压。`/Studio`、`/BigScreen` 可以单独或同时指定。`/NoDesktop` 与 `/NoStartMenu` 分别跳过桌面、开始菜单快捷方式；`/Dir="..."` 指定目标目录。
 
 ## 正式版 · 导出与人像
 
@@ -72,7 +96,7 @@ GIF、WebP、APNG 播放，P 播放/暂停，逗号/句号逐帧，时间轴选�
 
 ## 开发与验证
 
-Windows Python 3.12，进入本目录在独立虚拟环境执行：
+使用 Windows x64 和 Python 3.12，进入源码 ZIP 解压后的 `Prism101/`（仓库中为 `studio10/`）。在独立虚拟环境运行以下命令；先构建两款便携程序，确认输出后再生成安装包。
 
 ```powershell
 python -m pip install -r requirements.txt
@@ -95,6 +119,7 @@ python main.py
 python main.py --bigscreen
 python build.py Studio
 python build.py BigScreen
+python build_setup.py
 ```
 
-构建输出在上层 Release100。项目沿用 MIT 许可，依赖各自遵循其许可。Qt / PySide6 / Shiboken 6.9.3 动态组件源码及许可：https://download.qt.io/archive/qt/6.9/6.9.3/ 、https://download.qt.io/official_releases/QtForPython/ 、https://www.gnu.org/licenses/lgpl-3.0.html 。可替换兼容版本后重新构建。Pillow https://python-pillow.org/ 。
+构建输出在上层 `Release101/`，包括两款便携 EXE 和 `Prism-10.0.1-Setup-x64.exe`。项目沿用 MIT 许可，依赖各自遵循其许可。Qt / PySide6 / Shiboken 6.9.3 动态组件源码及许可：https://download.qt.io/archive/qt/6.9/6.9.3/ 、https://download.qt.io/official_releases/QtForPython/ 、https://www.gnu.org/licenses/lgpl-3.0.html 。可替换兼容版本后重新构建。Pillow https://python-pillow.org/ 。

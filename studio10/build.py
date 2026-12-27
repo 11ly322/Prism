@@ -8,10 +8,10 @@ if len(sys.argv)!=2 or sys.argv[1] not in ('Studio','BigScreen'):
     raise SystemExit('python build.py Studio | python build.py BigScreen')
 product=sys.argv[1]
 stage=product=='BigScreen'
-work=base/'build-100'/product
-args = ['--onefile','--windowed','--name',f'Prism-10.0.0-{product}-x64','--icon',str(src/'Prism.ico'),
+work=base/'build-101'/product
+args = ['--onefile','--windowed','--name',f'Prism-10.0.1-{product}-x64','--icon',str(src/'Prism.ico'),
         '--workpath',str(work/'work'),'--specpath',str(work),
-        '--distpath',str(base/'Release100'),'--log-level','WARN']
+        '--distpath',str(base/'Release101'),'--log-level','WARN']
 args.extend(['--collect-all','rawpy','--hidden-import','PIL.ImageCms'])
 assets = ['RAW-LICENSE.txt','LICENSE.LibRaw','Chip.qml','Rail.qml','Welcome.qml','BigScreen.qml' if stage else 'Main.qml','Prism.ico','LICENSE']
 assets.extend(f.name for f in src.glob('Stage*.qml' if stage else 'Develop*.qml'))

@@ -64,7 +64,7 @@ Column {
         property point start: Qt.point(0,0)
         readonly property real fullWidth: Math.min(width-42,height*1.02,880)
         readonly property real fullHeight: Math.min(height-42,width*.97,800)
-        readonly property string title: 'Prism 10.0.0 Studio   /   '+(rack.names[number-1] || '')
+        readonly property string title: 'Prism 10.0.1 Studio   /   '+(rack.names[number-1] || '')
         function finish() {
             tween.stop();number=0;origin=null;progress=0;closing=false;focus=false
         }
@@ -130,7 +130,7 @@ Column {
             Caption {
                 x: 22; y: parent.height-42; width: parent.width-196; height: 22; color: p.muted
                 opacity: Math.max(0,viewer.progress*3-2)
-                text: 'PRISM 10.0.0   /   '+String(viewer.number).padStart(2,'0')+'   ·   '+(rack.kinds[rack.kindIds[viewer.number]] || '')
+                text: 'PRISM 10.0.1   /   '+String(viewer.number).padStart(2,'0')+'   ·   '+(rack.kinds[rack.kindIds[viewer.number]] || '')
             }
             Row {
                 anchors.right: parent.right; anchors.rightMargin: 20; anchors.bottom: parent.bottom; anchors.bottomMargin: 29

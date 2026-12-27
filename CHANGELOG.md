@@ -4,6 +4,15 @@
 > 已一并改为 Prism，功能与时间线不变。代码里的 QPEApp / _QpeSlider 等内部
 > 标识符与旧配置迁移路径保持原名，改动会破坏兼容。
 
+## v10.0.1 · Windows x64 安装包（2026-12-28）
+
+[下载安装包](https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-Setup-x64.exe) · [便携版、源码与校验值](https://github.com/11ly322/Prism/releases/tag/v10.0.1)
+
+- 新增当前用户安装向导，无需管理员权限。可单选 Studio、BigScreen 或同时安装两款，默认目录 `%LOCALAPPDATA%\Programs\Prism10`，可自选目录。
+- 支持桌面和开始菜单快捷方式、卸载登记与图片「打开方式」登记。默认应用由用户在 Windows 设置中确认。可选「仅解压」，安装程序不登记注册表。
+- 支持 `/S` 静默安装、`/S --portable` 仅解压，以及 `/Studio`、`/BigScreen`、`/NoDesktop`、`/NoStartMenu`、`/Dir="..."`。
+- 保留两款独立便携 EXE，可与经典版共存。安装或升级前请自行退出程序。安装包和便携 EXE 均未签名，请核对 SHA-256。
+
 ## v10.0.0 · Studio 与 BigScreen 正式版（2026-12-28）
 
 [下载 Windows x64 双端与源码](https://github.com/11ly322/Prism/releases/tag/v10.0.0) · [使用说明](https://github.com/11ly322/Prism/blob/v10.0.0/studio10/README.md)

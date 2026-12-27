@@ -1,6 +1,6 @@
-# Prism 10.0.0 · CI 与 Pages 部署
+# Prism 10.0.1 · CI 与 Pages 部署
 
-`studio10/` 是当前正式版。仓库现有静态门禁与 GUI 工作流主要检查经典版和站点，不替代 [Prism 10 本地测试和构建](../studio10/README.md)。`check_versions.py` 对照的是经典版入口的 9.x 版本号，不是双端正式版版本号。三语首页与下载链接在 `docs/` 下。
+`studio10/` 是当前正式版。仓库现有静态门禁与 GUI 工作流主要检查经典版和站点，不替代 [Prism 10 本地测试和构建](../studio10/README.md)。`check_versions.py` 对照的是经典版入口的 9.x 版本号，不是双端正式版版本号。三语首页与下载链接在 `docs/` 下。发版时核对首选安装包、两款便携 EXE、源码 ZIP 与 SHA256SUMS.txt 五个链接，确保与 `Release101/` 对应。
 
 已启用（2026-10-20）：
 

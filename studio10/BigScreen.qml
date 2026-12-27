@@ -8,7 +8,7 @@ Window {
     width: 1280; height: 800
     minimumWidth: 800; minimumHeight: 540
     color: silver ? '#cacac7' : '#161616'
-    title: (boardActive ? boardName + '  —  ' : s.ready ? s.name + '  —  ' : '') + 'Prism 10 BigScreen 10.0.0'
+    title: (boardActive ? boardName + '  —  ' : s.ready ? s.name + '  —  ' : '') + 'Prism 10 BigScreen 10.0.1'
     readonly property var s: studio.state
     readonly property var album: studio.album
     property string board: ''

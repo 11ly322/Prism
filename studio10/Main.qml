@@ -25,7 +25,7 @@ Window {
     readonly property color muted: tone.muted
     readonly property color panel: tone.panel
     readonly property color rule: tone.rule
-    title: (loaded ? s.name + '  —  ' : '') + 'Prism 10 Studio · 10.0.0'
+    title: (loaded ? s.name + '  —  ' : '') + 'Prism 10 Studio · 10.0.1'
     readonly property bool cropping: !!s.cropping
     function openSettings() {
         if (cropping) return

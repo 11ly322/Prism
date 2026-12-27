@@ -229,13 +229,17 @@
   section.open .fold-body{display:block}
   section.open .fold-head{color:var(--dim)}
   .fold-body>h3:first-child{margin-top:0}
-  .alpha10{display:grid;grid-template-columns:1.15fr 1fr;align-items:center;gap:28px;padding:24px;margin:18px 0 38px;background:#14191d;border:1px solid #2d413d;border-radius:18px;scroll-margin-top:92px}
-  .alpha10 img{display:block;width:100%;height:auto;border-radius:10px}
-  .alpha10 h2{font-size:clamp(22px,3vw,30px);line-height:1.25;margin:8px 0 12px}
-  .alpha10 p{font-size:15px;line-height:1.65;color:#c3ccd4;margin:10px 0}
-  .alpha10 small,.alpha10 a{color:#a7ead0}.alpha10 small{letter-spacing:1.3px;font-weight:600}
-  .alpha10 a{display:inline-block;padding:6px 0;margin-right:14px;text-underline-offset:4px;font-size:14px}
-  @media(max-width:760px){.alpha10{grid-template-columns:1fr;gap:14px;padding:17px}.alpha10 img{grid-row:1}}
+  .alpha10{padding:26px;margin:18px 0 38px;background:#191919;border:1px solid #383838;border-radius:8px;scroll-margin-top:92px}
+  .alpha10 h2{font-size:clamp(23px,3vw,32px);line-height:1.25;margin:10px 0}
+  .alpha10 small{color:#ff806e;letter-spacing:2px;font-weight:600}
+  .alpha10 p{font-size:14px;line-height:1.65;color:#c5c5c5;margin:9px 0 15px}
+  .alpha10 a{color:#eee;text-underline-offset:4px;font-size:14px}
+  .alpha10 .editions{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:22px;margin-top:21px}
+  .alpha10 article{display:flex;flex-direction:column;align-items:flex-start;min-width:0}
+  .alpha10 article a:first-child{width:100%}.alpha10 img{width:100%;height:auto;display:block;border-radius:4px}
+  .alpha10 h3{margin:14px 0 0;font-size:20px}.alpha10 .get{margin-top:auto;background:#efefed;color:#151515;padding:9px 13px;text-decoration:none;border-radius:4px;font-weight:600}
+  .alpha10 .get:hover{background:#ffb3a5}.alpha10 .links{display:flex;flex-wrap:wrap;gap:10px 20px;margin-top:24px;padding-top:16px;border-top:1px solid #414141}
+  @media(max-width:700px){.alpha10{padding:16px}.alpha10 .editions{grid-template-columns:1fr}}
 </style>
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"SoftwareApplication",
@@ -339,12 +343,19 @@
   </header>
 
   <section id="alpha10" class="alpha10" aria-labelledby="alpha-heading">
-    <div><small>PRISM 10.0 &nbsp; / &nbsp; ALPHA</small>
-      <h2 id="alpha-heading">新しいデスクトップビューア</h2>
-      <p>Qt Quick で滑らかにズーム。GIF、APNG、アニメーション WebP をコマ送りし、.cube LUT を適用して静止画を書き出せます。</p><p>Windows x64 用の独立プレビューです。Releases では未公開です。会議での書き込みや展示用スライドショーには引き続き大画面版 9.16.1 をお使いください。</p>
-      <a href="#bigscreen">大画面版を見る ↓</a><a href="https://github.com/11ly322/Prism/releases">リリース履歴 ↗</a>
+    <small>PRISM 10 &nbsp; / &nbsp; ALPHA</small><h2 id="alpha-heading">デジタル暗室と大画面プレゼン</h2>
+    <p>Windows x64・署名なしのポータブル先行版。9.16.1 と併用できます。編集データは事前にバックアップしてください。</p>
+    <div class="editions">
+      <article><a href="../shots/studio6.webp"><img src="../shots/studio6.webp" alt="Prism 10 Studio Alpha 6" width="1600" height="925" loading="lazy" decoding="async"></a>
+        <h3>Studio Alpha 6</h3><p>RAW 現像と 16 ビット TIFF 出力に対応。Shift + F で 24 種のフィルムを比較し、判型・粒子・増減感を調整。選択した写真にレシピを一括適用できます。</p>
+        <a class="get" href="https://github.com/11ly322/Prism/releases/download/v10.0.0-alpha.6/Prism-10-Studio-Alpha6-Lab-x64.exe" aria-label="ダウンロード Studio Alpha 6">ダウンロード · EXE · 109.2 MiB</a></article>
+      <article><a href="../shots/stage5.webp"><img src="../shots/stage5.webp" alt="Prism 10 BigScreen Alpha 5" width="1600" height="928" loading="lazy" decoding="async"></a>
+        <h3>BigScreen Alpha 5</h3><p>2 本指で拡大・移動し、黒板とホワイトボードを切り替え。矢印・直線・楕円などの注釈を付けたフレームを PNG / JPEG で保存できます。</p>
+        <a class="get" href="https://github.com/11ly322/Prism/releases/download/v10.0.0-alpha.6/Prism-10-BigScreen-Alpha5-Lab-x64.exe" aria-label="ダウンロード BigScreen Alpha 5">ダウンロード · EXE · 78.1 MiB</a></article>
     </div>
-    <img src="../shots/alpha10.webp" alt="Prism 10.0 Alpha の起動画面" width="1440" height="943" loading="lazy" decoding="async">
+    <div class="links"><a href="../shots/film24.webp">24 種のフィルムを比較</a>
+      <a href="https://github.com/11ly322/Prism/releases/tag/v10.0.0-alpha.6">リリースノート</a><a href="https://github.com/11ly322/Prism/releases/download/v10.0.0-alpha.6/Prism-10-Studio6-BigScreen5-source.zip">両アプリのソース</a>
+      <a href="https://github.com/11ly322/Prism/releases/download/v10.0.0-alpha.6/SHA256SUMS.txt">SHA-256</a><a href="#download">安定版のダウンロード ↓</a></div>
   </section>
 
   <section id="support" class="support">
@@ -429,7 +440,7 @@
     </table>
     <p class="lead">下部バーは表示幅に応じて変化します。回転、スライドショー、グリッドが見当たらない場合は「その他」を開いてください。発表前に実機でズーム操作をご確認ください。画像を切り替えると書き込みは消えます。</p>
     <p style="margin-top:18px"><a class="btn" href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-Setup-9.16.1.exe">大画面版インストーラー · 9.16.1</a> &nbsp; <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-9.16.1.zip">ポータブル ZIP</a></p>
-    <p class="cap"><a href="#alpha10">Prism 10.0 Alpha</a> · デスクトップ用のプレビューで、大画面版の更新ではありません。</p>
+    <p class="cap"><a href="#alpha10">Windows 先行版 2 種を見る → Studio Alpha 6 / BigScreen Alpha 5</a></p>
   </section>
   </details>
 
@@ -590,7 +601,7 @@
     <summary>ダウンロード・検証・FAQ</summary>
   <section id="download">
     <h2>ダウンロードとインストール</h2>
-    <p class="cap"><a href="#alpha10">Prism 10.0 Alpha</a> · デスクトップ用のプレビューで、大画面版の更新ではありません。</p>
+    <p class="cap"><a href="#alpha10">Windows 先行版 2 種を見る → Studio Alpha 6 / BigScreen Alpha 5</a></p>
     <table>
       <tr><td class="grp" colspan="2">Windows</td></tr>
       <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Setup-9.16.1.exe" download>フル版インストーラ</a></td>

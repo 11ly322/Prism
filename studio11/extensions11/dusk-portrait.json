@@ -1,0 +1,7 @@
+{
+  "api": 1,
+  "id": "dusk-portrait",
+  "name": "暮光人像 · 柔暖",
+  "version": "1.0.0",
+  "params": {"ev": 0.18, "temperature": 16, "highlights": -22, "shadows": 12, "vibrance": 8}
+}

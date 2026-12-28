@@ -1,730 +1,182 @@
 <!DOCTYPE html>
-<html lang="en" data-ver="10.0.1">
+<html lang="en" data-ver="11.0.0">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prism 10.0.1 — Studio photo editor & BigScreen presentations</title>
-<meta name="description" content="Develop RAW photos and retouch portraits in Studio. Present and annotate in BigScreen. One installer lets you choose either app or both.">
-<meta name="theme-color" content="#141414">
-<link rel="canonical" href="https://11ly322.github.io/Prism/en/">
-<link rel="alternate" hreflang="zh-Hans" href="https://11ly322.github.io/Prism/">
-<link rel="alternate" hreflang="en" href="https://11ly322.github.io/Prism/en/">
-<link rel="alternate" hreflang="ja" href="https://11ly322.github.io/Prism/ja/">
-<meta name="color-scheme" content="dark">
+<title>Prism 11 · Studio darkroom and BigScreen presentations</title>
+<meta name="description" content="Prism 11 stable: a Windows photo darkroom and presentation tool that installs into one folder. Download Studio, BigScreen and 24 film stocks.">
+<meta name="theme-color" content="#131416">
 <meta property="og:type" content="website">
-<meta property="og:url" content="https://11ly322.github.io/Prism/en/">
-<meta property="og:locale" content="en_US">
-<meta property="og:description" content="Develop RAW photos and retouch portraits in Studio. Present and annotate in BigScreen. One installer lets you choose either app or both.">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="Prism 10.0.1 — Studio photo editor & BigScreen presentations">
-<meta name="twitter:description" content="Develop RAW photos and retouch portraits in Studio. Present and annotate in BigScreen. One installer lets you choose either app or both.">
-
-<link rel="icon" href="../Prism.ico" sizes="any">
-<link rel="shortcut icon" href="../Prism.ico">
-<link rel="apple-touch-icon" href="../Prism.png">
-<meta property="og:title" content="Prism 10.0.1 — Studio photo editor & BigScreen presentations">
-<meta property="og:image" content="https://11ly322.github.io/Prism/shots/edition-04.webp">
-<style>
-  :root{--bg:#0b0c0e;--fg:#eceef2;--dim:#8b919c;--line:#1e2127;--accent:#3d7dff;--code:#7fe0a8}
-  *{box-sizing:border-box;margin:0;padding:0}
-  body{background:var(--bg);color:var(--fg);font:16px/1.75 "Microsoft YaHei UI","Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
-  .wrap{max-width:1000px;margin:0 auto;padding:0 24px}
-  /* ---------- 顶栏 + 多层菜单 ---------- */
-  .top{position:sticky;top:0;z-index:50;background:rgba(11,12,14,.86);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
-  .topin{max-width:1000px;margin:0 auto;padding:0 24px;height:62px;display:flex;align-items:center;gap:26px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--fg)}
-  .brand img{width:26px;height:26px;border-radius:6px}
-  .brand b{font-size:15px;font-weight:600;letter-spacing:.3px}
-  .brand i{font-style:normal;font-size:12px;color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:0 8px}
-  nav.menu{display:flex;gap:4px;margin-left:auto}
-  .mi{position:relative}
-  .mi>a{display:block;padding:8px 12px;color:var(--dim);text-decoration:none;font-size:14px;border-radius:6px}
-  .mi:hover>a{color:var(--fg);background:#15171b}
-  .sub{position:absolute;top:100%;left:0;min-width:186px;background:#0f1114;border:1px solid var(--line);border-radius:10px;padding:6px;opacity:0;visibility:hidden;transform:translateY(-4px);transition:.14s}
-  .mi:hover .sub{opacity:1;visibility:visible;transform:none}
-  .sub a{display:block;padding:7px 11px;color:var(--dim);text-decoration:none;font-size:13.5px;border-radius:6px;white-space:nowrap}
-  .sub a:hover{color:var(--fg);background:#171a1f}
-  .sub2{position:relative}
-  .sub2>a::after{content:"›";float:right;color:#5c626d}
-  .sub2 .lvl3{position:absolute;left:100%;top:-6px;min-width:170px;background:#0f1114;border:1px solid var(--line);border-radius:10px;padding:6px;opacity:0;visibility:hidden;transition:.14s}
-  .sub2:hover .lvl3{opacity:1;visibility:visible}
-  /* ---------- 首屏 ---------- */
-  .eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);
-    border-radius:20px;padding:4px 13px;font-size:12.5px;color:var(--dim);margin-bottom:20px;
-    letter-spacing:.2px}
-  .eyebrow b{color:var(--accent);font-weight:600}
-  header{padding:70px 0 52px}
-  h1{font-size:42px;line-height:1.24;font-weight:600;letter-spacing:-.5px}
-  .lead{color:var(--dim);font-size:16.5px;margin-top:16px;max-width:44em}
-  .cta{margin-top:30px;display:flex;align-items:center;gap:18px;flex-wrap:wrap}
-  .btn{display:inline-block;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:15px;padding:12px 26px;border-radius:8px}
-  .btn:hover{background:#558cff}
-  .meta{color:var(--dim);font-size:13.5px;line-height:1.6}
-  section{padding:58px 0;border-top:1px solid var(--line)}
-  section>*{max-width:100%}
-  /* 章节标题：左侧强调条（用 border 而不是 flex，避免标题被居中） */
-  h2{border-left:3px solid var(--accent);padding-left:11px;line-height:1.15}
-  h2{font-size:13px;font-weight:600;letter-spacing:1.1px;color:var(--dim);text-transform:uppercase;margin-bottom:26px}
-  /* ---------- 动态演示：自动前后对比 ---------- */
-  .demo{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#000;aspect-ratio:8/5}
-  .demo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-  .demo{--pos:52%;cursor:ew-resize;touch-action:none;user-select:none}
-  .demo .after{clip-path:inset(0 calc(100% - var(--pos)) 0 0)}
-  .demo .bar{left:var(--pos);animation:none;box-shadow:0 0 0 1px rgba(0,0,0,.45)}
-  .demo .bar::after{content:"";position:absolute;top:50%;left:50%;width:34px;height:34px;
-    transform:translate(-50%,-50%);border-radius:50%;background:rgba(255,255,255,.92);
-    box-shadow:0 2px 10px rgba(0,0,0,.45)}
-  .demo .bar::before{content:"⇄";position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);
-    z-index:2;color:#1a1d22;font-size:15px;font-weight:700;line-height:1}
-  .demo .lab{position:absolute;bottom:10px;font-size:12px;color:#dfe3e8;background:rgba(0,0,0,.55);padding:2px 9px;border-radius:20px}
-  .demo .l1{left:12px}
-  .demo .l2{right:12px}
-  .demo .bar{position:absolute;top:0;bottom:0;width:2px;background:rgba(255,255,255,.85)}
-  .cap{color:var(--dim);font-size:13px;margin-top:10px}
-  /* ---------- 图片展示 ---------- */
-  .gal{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
-  .card{border:1px solid var(--line);border-radius:10px;overflow:hidden;background:#0f1114}
-  .card img{display:block;width:100%;height:150px;object-fit:cover}
-  .card div{padding:10px 12px}
-  .card b{display:block;font-size:13.5px;font-weight:600}
-  .card span{color:var(--dim);font-size:12.5px}
-  /* ---------- 表格 ---------- */
-  table{width:100%;font-size:14px;border-collapse:collapse}
-  td{padding:11px 0;border-bottom:1px solid var(--line);color:var(--dim)}
-  tr:last-child td{border:0}
-  td:last-child{color:var(--fg);text-align:right}
-  code{font-family:Consolas,"SF Mono",monospace;font-size:12.5px;color:var(--code);word-break:break-all}
-  /* ---------- 界面实拍 ---------- */
-  .ui{display:grid;grid-template-columns:repeat(auto-fit,minmax(380px,1fr));gap:20px}
-  .ui.one{grid-template-columns:1fr}
-  .ui figure{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#0f1114}
-  .ui img{display:block;width:100%;height:auto}
-  .ui figcaption{padding:11px 13px;font-size:12.5px;color:var(--dim);border-top:1px solid var(--line)}
-  .ui figcaption b{color:var(--fg);font-weight:600;margin-right:6px}
-  /* ---------- 回到顶部 / 复制 ---------- */
-  .totop{position:fixed;right:22px;bottom:22px;z-index:60;width:42px;height:42px;border-radius:50%;
-    background:var(--accent);color:#fff;border:0;cursor:pointer;font-size:16px;display:none;
-    box-shadow:0 6px 18px rgba(0,0,0,.35)}
-  .totop.show{display:block}
-  .totop:hover{background:#558cff}
-  .copybtn{background:#15171b;border:1px solid var(--line);color:var(--dim);font:inherit;
-    font-size:12px;padding:3px 9px;border-radius:6px;cursor:pointer;margin-left:8px}
-  .copybtn:hover{color:var(--fg);border-color:#3a3f48}
-  /* ---------- 无障碍 ---------- */
-  .skip{position:absolute;left:-9999px;top:0;background:var(--accent);color:#fff;
-    padding:10px 16px;border-radius:0 0 8px 0;z-index:99;text-decoration:none}
-  .skip:focus{left:0}
-  :focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}
-  @media (prefers-reduced-motion: reduce){
-    html{scroll-behavior:auto}
-    *{transition:none!important;animation:none!important}
-  }
-  @media print{
-    .top,.langs,.support,.ui,#demo,.blk>summary::after{display:none}
-    body{background:#fff;color:#000}
-    .blk{border:0}
-    a{color:#000}
-  }
-  nav.menu> .mi> a{white-space:nowrap}
-  .topin{gap:16px}
-  /* ---------- 语言切换 ---------- */
-  .langs{display:flex;gap:2px;margin-left:12px;border:1px solid var(--line);border-radius:20px;padding:2px}
-  .langs button{background:transparent;border:0;color:var(--dim);font:inherit;font-size:12.5px;
-    padding:3px 8px;border-radius:16px;cursor:pointer;white-space:nowrap}
-  .langs button:hover{color:var(--fg)}
-  .langs button.on{background:var(--accent);color:#fff}
-  /* ---------- 大板块（原生 details 折叠） ---------- */
-  .blk{border-top:1px solid var(--line)}
-  .blk>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:12px;
-    padding:26px 0;font-size:19px;font-weight:600;letter-spacing:.2px;color:var(--fg)}
-  .blk>summary::-webkit-details-marker{display:none}
-  .blk>summary::before{content:"";width:3px;height:18px;border-radius:2px;background:var(--accent)}
-  .blk>summary::after{content:var(--lbl-open,"展开");margin-left:auto;font-size:12px;font-weight:400;
-    color:var(--dim);border:1px solid var(--line);border-radius:20px;padding:2px 10px}
-  .blk[open]>summary::after{content:var(--lbl-close,"收起")}
-  .blk[open]>summary{padding-bottom:8px}
-  .blk>summary:hover::after{color:var(--fg)}
-  .blk>section:first-of-type{border-top:0}
-  /* ---------- 支持作者 ---------- */
-  .support{padding:34px 0;border-top:1px solid var(--line)}
-  .sup-card{display:flex;align-items:center;gap:22px;flex-wrap:wrap;justify-content:space-between;
-    border:1px solid #332733;border-left:3px solid #ff6b9d;border-radius:12px;
-    background:linear-gradient(90deg,rgba(255,107,157,.12),rgba(255,107,157,0) 58%);
-    padding:20px 22px}
-  .sup-txt b{display:block;font-size:15.5px;font-weight:600;margin-bottom:5px}
-  .sup-txt span{color:var(--dim);font-size:13.5px}
-  .sup-btn{display:inline-block;background:#ff6b9d;color:#1a0d14;text-decoration:none;
-    font-weight:600;font-size:14px;padding:10px 20px;border-radius:8px;white-space:nowrap}
-  .sup-btn:hover{background:#ff86b0}
-  .toplink{color:var(--dim);text-decoration:none;font-size:14px;padding:8px 12px;border-radius:6px;
-    white-space:nowrap}
-  .toplink:hover{color:#ff9dc0;background:#191418}
-  html{scroll-behavior:smooth}
-  section,header{scroll-margin-top:76px}
-  footer{padding:34px 0 52px;border-top:1px solid var(--line);color:var(--dim);font-size:13px;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-  footer a{color:var(--dim);text-decoration:none;border-bottom:1px solid var(--line)}
-  footer a:hover{color:var(--fg)}
-  @media (max-width:800px){nav.menu{display:none}h1{font-size:30px}header{padding:44px 0 34px}}
-
-  .spl{position:relative;display:inline-flex;align-items:stretch}
-  .spl .btn{border-radius:8px 0 0 8px}
-  .spl .caret{background:var(--accent);color:#fff;border:0;border-left:1px solid rgba(255,255,255,.28);
-    border-radius:0 8px 8px 0;padding:0 12px;font-size:12px;cursor:pointer;font-family:inherit}
-  .spl .caret:hover,.spl .btn:hover{background:#558cff}
-  .opts{position:absolute;top:calc(100% + 6px);left:0;width:268px;background:#0f1114;
-    border:1px solid var(--line);border-radius:10px;padding:6px;opacity:0;visibility:hidden;
-    transform:translateY(-4px);transition:.14s;z-index:60}
-  .spl:hover .opts,.spl:focus-within .opts{opacity:1;visibility:visible;transform:none}
-  .opts a{display:block;padding:9px 11px;border-radius:7px;text-decoration:none;color:var(--fg)}
-  .opts a:hover{background:#171a1f}
-  .opts b{display:block;font-size:13.5px;font-weight:600}
-  .opts span{color:var(--dim);font-size:12px}
-  .opts i{float:right;color:var(--dim);font-size:12px;font-style:normal}
-
-  .plats{margin-top:18px;font-size:13.5px;color:var(--dim);line-height:2}
-  .plats b{font-weight:400;color:#5a6270;margin-right:6px}
-  .plats a{color:var(--accent);text-decoration:none;margin-right:16px;
-    border-bottom:1px solid rgba(61,125,255,.3);padding-bottom:1px}
-  .plats a:hover{color:#7ba6ff;border-bottom-color:#7ba6ff}
-  .plats em{font-style:normal;color:#5a6270;font-size:12.5px}
-
-  .sub .gh{display:block;padding:9px 11px 3px;font-size:11px;letter-spacing:.6px;
-    color:#5a6270;text-transform:uppercase}
-  .sub .sp{display:block;height:1px;background:var(--line);margin:6px 8px}
-  .sub a i{float:right;font-style:normal;color:#5a6270;font-size:11.5px;margin-left:14px}
-
-  td.grp{padding-top:20px;font-size:11.5px;letter-spacing:.6px;color:#5a6270;
-    text-transform:uppercase;border-bottom:1px solid var(--line)}
-  td a{color:var(--accent);text-decoration:none}
-  td a:hover{color:#7ba6ff}
-
-  nav.menu{gap:2px}
-  .mi>a{padding:8px 14px;font-size:14px;color:var(--dim);border-radius:7px}
-  .mi:hover>a{color:var(--fg);background:#171a1f}
-  .mi>a[href^="#"]:hover{background:#171a1f}
-  @media (max-width:900px){nav.menu{display:none}}
-
-  h3{font-size:14.5px;font-weight:600;margin:26px 0 10px;color:var(--fg)}
-  section h3:first-of-type{margin-top:6px}
-  details{border-bottom:1px solid var(--line);padding:10px 0}
-  details summary{cursor:pointer;font-size:14px;color:var(--fg);list-style:none}
-  details summary::-webkit-details-marker{display:none}
-  details summary::before{content:"+";display:inline-block;width:16px;color:var(--dim)}
-  details[open] summary::before{content:"−"}
-  details p{color:var(--dim);font-size:13.5px;padding:8px 0 0 16px;line-height:1.7}
-  td code{color:#b9c4d6}
-
-  /* 折叠区块 */
-  section[id]{padding:0;border-top:1px solid var(--line)}
-  .fold-head{cursor:pointer;user-select:none;margin:0;padding:20px 0;
-    display:flex;align-items:center;justify-content:space-between;
-    transition:color .15s}
-  .fold-head:hover{color:var(--fg)}
-  .fold-head::after{content:"＋";font-size:15px;color:#5a6270;font-weight:400}
-  section.open .fold-head::after{content:"－"}
-  .fold-body{display:none;padding-bottom:26px}
-  .fold-head{cursor:pointer;user-select:none}
-  .fold-head:hover{color:var(--fg)}
-  section.open .fold-body{display:block}
-  section.open .fold-head{color:var(--dim)}
-  .fold-body>h3:first-child{margin-top:0}
-  :root{--lbl-open:"Show";--lbl-close:"Hide"}
-</style>
-<link rel="stylesheet" href="../darkroom.css">
-<script type="application/ld+json">
-[
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Prism Studio",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Windows x64",
-    "softwareVersion": "10.0.1",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "url": "https://11ly322.github.io/Prism/en/",
-    "downloadUrl": "https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-Setup-x64.exe"
-  },
-  {
-    "@context": "https://schema.org",
-    "@type": "SoftwareApplication",
-    "name": "Prism BigScreen",
-    "applicationCategory": "MultimediaApplication",
-    "operatingSystem": "Windows x64",
-    "softwareVersion": "10.0.1",
-    "offers": {
-      "@type": "Offer",
-      "price": "0",
-      "priceCurrency": "USD"
-    },
-    "url": "https://11ly322.github.io/Prism/en/",
-    "downloadUrl": "https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-Setup-x64.exe"
-  }
-]
-</script>
+<meta property="og:title" content="Prism 11 · Studio darkroom and BigScreen presentations">
+<meta property="og:description" content="Prism 11 stable: a Windows photo darkroom and presentation tool that installs into one folder. Download Studio, BigScreen and 24 film stocks.">
+<meta property="og:image" content="https://11ly322.github.io/Prism/shots/studio-workbench.png">
+<link rel="canonical" href="https://11ly322.github.io/Prism/en/">
+<link rel="icon" href="../Prism.ico">
+<link rel="stylesheet" href="../prism11.css">
 </head>
 <body>
 <a class="skip" href="#download">Download</a>
-<div class="top"><div class="topin">
-  <a class="brand" href="#download"><img src="../Prism.png" alt=""><b>Prism</b><i>10.0.1</i></a>
-  <nav class="menu"><a href="#studio">Studio</a><a href="#stage">BigScreen</a><a href="#classic">Classic 9</a><a href="https://github.com/11ly322/Prism">GitHub</a></nav>
-  <nav class="langs" aria-label="Language"><a lang="zh-CN" href="../index.html?lang=zh">中文</a><a lang="en" href="../en/index.html" aria-current="page">EN</a><a lang="ja" href="../ja/index.html">日本語</a></nav>
-</div></div>
-
-<div class="wrap">
-  <header id="download" class="edition">
-    <div class="hero">
-      <div>
-        <div class="plate">10.0.1 · Stable release &nbsp; / &nbsp; WINDOWS x64</div>
-        <h1>Prism <span>10</span></h1>
-        <p class="lead">Develop RAW photos and retouch portraits in Studio. Present and annotate in BigScreen. One installer lets you choose either app or both.</p>
-        <div class="downloads">
-          <a class="get" href="https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-Setup-x64.exe" aria-label="Download Windows installer · Prism 10.0.1 x64">Download Windows installer</a>
-        </div>
-        <details style="margin-top:12px;font-size:13px;overflow-wrap:anywhere"><summary style="cursor:pointer">Verify installer · 224.2 MiB · SHA-256</summary><code style="user-select:all">037be70cbe0e15d18f85cca0825610a2db88c5e62fdf17e48a9b30192a888e1c</code></details>
-        <div class="sources"><span>Portable EXEs</span><a href="https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-Studio-x64.exe">Studio</a><a href="https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-BigScreen-x64.exe">BigScreen</a></div>
-        <div class="sources"><a href="https://github.com/11ly322/Prism/releases/tag/v10.0.1">Release notes</a><a href="https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-source.zip">Source ZIP</a><a href="https://github.com/11ly322/Prism/releases/download/v10.0.1/SHA256SUMS.txt">SHA-256</a></div>
-      </div>
-      <figure id="lab">
-        <div class="legend"><b>FILM LAB &nbsp; / &nbsp; <output for="split">Golden 200</output></b><span>Original</span></div>
-        <div class="film">
-          <img src="../shots/shot-original.webp" width="1000" height="625" alt="Original">
-          <img class="print" src="../shots/edition-04.webp" width="1000" height="625" alt="Golden 200">
-          <div class="needle" aria-hidden="true"></div>
-          <input id="split" type="range" min="0" max="100" value="54" aria-label="Drag to compare film and original">
-        </div>
-        <div class="film-picker">
-          <button aria-pressed="true" data-print="../shots/edition-04.webp">Golden 200</button>
-          <button aria-pressed="false" data-print="../shots/edition-07.webp">Cinema 500T</button>
-          <button aria-pressed="false" data-print="../shots/edition-23.webp">Noir 1600</button>
-        </div>
-        <figcaption>Drag to compare film and original · <a href="../shots/film24.webp">All 24 looks</a> · <a href="https://picsum.photos/">Lorem Picsum</a></figcaption>
-      </figure>
-    </div>
-    <div class="products">
-      <article id="studio"><small>01 &nbsp; / &nbsp; STUDIO</small><h2>Digital darkroom</h2>
-        <p><b>Frame and grade.</b> Press <kbd>R</kbd> to crop or <kbd>E</kbd> to develop. Auto exposure meters the crop. Compare 24 film looks with <kbd>Shift + F</kbd> and export RAW as 16-bit TIFF.</p>
-        <p><b>Offline AI portraits.</b> Face detection runs locally. Fine-tune skin smoothing, blemish reduction, evenness, under-eye lines, soft light and texture retention. Photos stay on your device.</p>
-        <p><b>Saved export settings.</b> Keep your JPEG quality and output folder between sessions. Press <kbd>Ctrl + S</kbd> to export a photo or selected frame.</p>
-      </article>
-      <article id="stage"><small>02 &nbsp; / &nbsp; BIGSCREEN</small><h2>Photo presentations</h2>
-        <p><b>Draw on a photo.</b> Pan and zoom with two fingers. Add arrows, lines and ellipses to a photo or paused frame, then save the annotated image as PNG or JPEG.</p>
-        <p><b>Separate boards.</b> Use up to 64 pages each on the blackboard and whiteboard. Add a page with <kbd>Ctrl + N</kbd> and undo strokes independently on each page.</p>
-        <p><b>Save the page.</b> Press <kbd>Ctrl + S</kbd> to save the full board at up to 3840 px on the long edge, without controls. Boards are temporary. Export each page before closing.</p>
-      </article>
-    </div>
-    <details><summary>Install, upgrade or extract only</summary><p>Save your work and close Studio and BigScreen before installing or upgrading. Prism 10 can coexist with the classic edition. Setup installs for the current user without administrator rights. Keep <code style="overflow-wrap:anywhere">%LOCALAPPDATA%\Programs\Prism10</code> or choose another writable folder.</p><p>Setup can create Start menu and desktop shortcuts, register an uninstaller and add Prism to “Open with” for images. Confirm default apps in Windows Settings → Apps → Default apps. Extract-only mode skips registry entries.</p></details>
-    <details><summary>Silent setup options</summary><p>Use <code>/S</code> for silent setup or <code>/S --portable</code> to extract only. Select <code>/Studio</code>, <code>/BigScreen</code> or both. <code>/NoDesktop</code> and <code>/NoStartMenu</code> skip their respective shortcuts. Set the destination with <code>/Dir="..."</code>.</p></details>
-    <details><summary>How do I set export quality and destination?</summary><p>In either app, choose the preferred format, JPEG quality, PNG compression, size limit and filename suffix. Save to the last folder, the source folder or a folder you choose. Studio keeps 16-bit TIFF at the full cropped resolution.</p></details>
-    <details><summary>Where can I try the new interactions?</summary><p>In Studio, press a film box to tilt it in the light, or expand it for a closer look. Pull up the luminance panel and slide across the graph. The cursor snaps to the nearest range as the digits roll. Turn off motion in Settings for a quieter interface.</p></details>
-    <p class="note">The installer and portable EXEs are unsigned. Verify SHA-256 after downloading. RAW camera and compression support depends on LibRaw.</p>
-  </header>
-
-  <section id="support" class="support">
-    <div class="sup-card">
-      <div class="sup-txt">
-        <b>Prism is free — no ads, no in-app purchases</b>
-        <span>If it saved you some time, you can support me on Afdian — it covers test machines and packaging costs.</span>
-      </div>
-      <a class="sup-btn" href="https://afdian.com/a/pis01" target="_blank" rel="noopener">Afdian · Support the author</a>
-    </div>
-  </section>
-
-  <div id="classic" class="classic">
-    <small>ARCHIVE &nbsp; / &nbsp; 9.16.1</small><h2>Prism 9.16.1 · Classic</h2>
-    <p>Need the legacy viewer, plugins or source previews for macOS and Linux? The downloads and guides below apply only to Prism Classic.</p>
-    <a href="https://github.com/11ly322/Prism/releases/tag/v9.16.1">Download 9.16.1</a><a href="#docs">Classic help</a><a href="../plugin-guide.en.html">Plugin guide</a>
+<header class="site-header">
+  <div class="header-inner">
+    <a class="brand" href="#studio" aria-label="Prism 11.0.0"><img src="../Prism.png" alt=""><span>Prism</span><span class="version">11.0.0</span></a>
+    <nav class="main-nav" aria-label="Main navigation">
+      <a href="#studio">Studio</a><a href="#stage">BigScreen</a><a href="#download">Install</a><a href="#motion">Motion</a><a href="https://github.com/11ly322/Prism">GitHub</a>
+    </nav>
+    <nav class="langs" aria-label="Language">
+      <a lang="zh-CN" href="../" >中文</a>
+      <a lang="en" href="./" aria-current="page">EN</a>
+      <a lang="ja" href="../ja/" >日本語</a>
+    </nav>
   </div>
-  <details class="blk">
-    <summary>9.16.1 · Interface & demo</summary>
-  <section id="ui">
-    <h2>Real screenshots</h2>
-    <div class="ui">
-      <figure>
-        <img src="../shots/ui-viewer-en.webp" alt="纯看图模式" decoding="async" width="1100" height="642" loading="lazy">
-        <figcaption><b>Viewer only</b>Hide the panel and it becomes a viewer: the photo centered, resolution and size in the status bar.</figcaption>
-      </figure>
-      <figure>
-        <img src="../shots/ui-main-en.webp" alt="主界面" loading="lazy" decoding="async" width="1100" height="642">
-        <figcaption><b>Editing panel</b>Histogram, four quick actions and section sliders all share one vertical line.</figcaption>
-      </figure>
-      <figure>
-        <img src="../shots/ui-plugins-en.webp" alt="插件窗口" loading="lazy" decoding="async" width="1100" height="642">
-        <figcaption><b>Plugins</b>Two-column cards; hover to see the description and whether it uses network or writes files.</figcaption>
-      </figure>
-      <figure>
-        <img src="../shots/ui-settings-en.webp" alt="设置窗口" loading="lazy" decoding="async" width="1100" height="642">
-        <figcaption><b>Settings</b>10 themes switch instantly; layer a high-contrast outline on top, in a window with native rounded corners.</figcaption>
-      </figure>
-    </div>
-    <p class="cap">These are actual screenshots generated by the release script (tools/uishot.py), not mockups.</p>
-  </section>
+</header>
 
-  <section id="demo">
-    <h2>Color demo</h2>
-    <div class="demo">
-      <img src="../shots/shot-original.webp" alt="Original" width="1000" height="625" decoding="async">
-      <img class="after" src="../shots/shot-graded.webp" alt="Graded" width="1000" height="625" decoding="async">
-      <div class="bar"></div>
-      <span class="lab l1">Graded</span>
-      <span class="lab l2">Original</span>
+<main class="wrap">
+  <section class="hero">
+    <div>
+      <p class="eyebrow">PRISM 11 · WINDOWS x64 · STABLE</p>
+      <h1>A darkroom that fits<br>on one workbench.</h1>
+      <p class="lead">Studio for developing; BigScreen for presenting. Prism 11 puts selection, development, film, and delivery back on one workbench. Tools open on the right; your data stays in your own folder.</p>
+      <div class="actions">
+        <a class="primary-btn" href="https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-Setup-x64.exe">Download Windows setup</a>
+        <a class="secondary-btn" href="https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-Portable-x64.zip">Portable ZIP</a>
+      </div>
+      <p class="release-meta">v11.0.0 · Setup 260.6 MiB · Unsigned; verify SHA-256 before installing.</p>
+      <div class="quick-links">
+        <a href="https://github.com/11ly322/Prism/releases/tag/v11.0.0">Release notes</a>
+        <a href="https://github.com/11ly322/Prism/tree/main/studio11">Studio source</a>
+        <a href="https://github.com/11ly322/Prism/blob/main/studio11/MOTION.md">Motion table</a>
+        <a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/SHA256SUMS.txt">SHA-256</a>
+      </div>
     </div>
-    <p class="cap"><b style="color:var(--fg)">Drag the circle left or right</b> to compare the same photo before and after exposure, contrast, vibrance, temperature and vignette. Both sides come from Prism's own pipeline, not a mockup.</p>
-    <p class="cap">Sample photo from <a href="https://picsum.photos" target="_blank" rel="noopener" style="color:inherit">Lorem Picsum</a> (images from Unsplash, free to use), for demonstrating color grading only.</p>
-  </section>
-
-  <section id="gallery">
-    <h2>Gallery</h2>
-    <div class="gal">
-      <div class="card"><img src="../shots/shot-original.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"><div><b>Original</b><span>No adjustments</span></div></div>
-      <div class="card"><img src="../shots/shot-graded.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"><div><b>Graded</b><span>Exposure / contrast / saturation / vignette</span></div></div>
-      <div class="card"><img src="../shots/shot-mono.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"><div><b>Mono plugin</b><span>A sample plugin — a single .py file</span></div></div>
-      <div class="card"><img src="../shots/shot-frame.webp" alt="" loading="lazy" decoding="async" width="1000" height="625"><div><b>White frame plugin</b><span>A sample plugin that adds a white border</span></div></div>
+    <div class="hero-figure">
+      <figure class="main-shot shot">
+        <img src="../shots/studio-workbench.png" width="1440" height="900" alt="Prism 11 Studio workbench screenshot">
+        <figcaption><b>Studio · Workbench</b><span>11.0.0</span></figcaption>
+      </figure>
+      <div class="small-shots">
+        <figure><img src="../shots/studio-adjust.png" width="1440" height="900" alt="Prism 11 Studio adjust screen screenshot"><figcaption>Studio · Adjust</figcaption></figure>
+        <figure><img src="../shots/stage-workbench.png" width="1440" height="900" alt="Prism 11 BigScreen workbench screenshot"><figcaption>BigScreen · Workbench</figcaption></figure>
+      </div>
     </div>
   </section>
 
-  </details>
-
-  <details class="blk">
-    <summary>9.16.1 · Large-screen / kiosk edition</summary>
-  <section id="bigscreen">
-    <h2>Large-screen / kiosk edition</h2>
-    <p class="lead">Viewer only, no shortcuts, bottom toolbar. New two-finger zoom, three brush sizes and area eraser; the window fills the work area on startup so the bottom bar and Exit stay on screen — built for showrooms, meeting rooms, touch screens and long-running displays.</p>
-    <div class="ui one">
-      <figure>
-        <img src="../shots/ui-bigscreen.webp" alt="Large-screen interface" loading="lazy" decoding="async" width="1600" height="975">
-        <figcaption><b>Big bottom toolbar</b>Open, folder, page, fit, 1:1, zoom, rotate, slideshow, grid, brush, full screen, exit; no editing panel.</figcaption>
-      </figure>
+  <section class="rule-note">
+    <div>
+      <h2>Back to the photograph first. Then open the tools.</h2>
+      <p>Prism 11 has stopped letting a grid of tiles compete for attention. There are four primary pages: Workbench, Library, Adjust, Film. Advanced tools open in a right-hand drawer by task, and the photograph is still where you left it.</p>
     </div>
-    <table>
-      <tr><td>Viewer only</td><td>No editing panel, no plugins, no color grading</td></tr>
-      <tr><td>Two-finger zoom</td><td>Pinch on a trackpad or Ctrl+wheel zooms around the pointer; drag with one finger to pan; native pinch on macOS</td></tr>
-      <tr><td>Brush annotation</td><td>Open Brush in the bottom bar; 6 colors, 4/10/20 sizes, area eraser, undo, clear; the eraser shows a circular cursor, strokes follow zoom and pan and clear on image change</td></tr>
-      <tr><td>No shortcuts</td><td>No F5 / Tab / Ctrl+O bindings; every action is a button</td></tr>
-      <tr><td>Large buttons</td><td>Bottom toolbar sized for touch and viewing from a distance</td></tr>
-      <tr><td>Fills the work area</td><td>The window frame is calculated from the screen work area so the bottom bar is never clipped by the taskbar or screen edge; Fullscreen is toggled from the bottom bar</td></tr>
-      <tr><td>Installer</td><td>Same self-extracting exe as the full edition; install or extract in place</td></tr>
-    </table>
-    <p class="lead">The toolbar adapts to the available width. Look under More for rotation, slideshow and grid. Check zoom gestures on your device before presenting. Changing images clears annotations.</p>
-    <p style="margin-top:18px"><a class="btn" href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-Setup-9.16.1.exe">Large Screen installer · 9.16.1</a> &nbsp; <a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-9.16.1.zip">Portable ZIP</a></p>
-    <p class="cap"><a href="#download">↑ Prism 10.0.1 · Download</a></p>
-  </section>
-  </details>
-
-  <details class="blk">
-    <summary>9.16.1 · Features & portrait</summary>
-  <section id="features">
-    <h2>Highlights</h2>
-    <table>
-      <tr><td>Instant open</td><td>Renders only the visible area: a 40 MP photo appears in under a second</td></tr>
-      <tr><td>Pro grading</td><td>Tone curves, 8-band HSL, color grading — preview and export match pixel for pixel</td></tr>
-      <tr><td>Lens / film / portrait</td><td>Lens distortion correction · film looks · portrait retouching (pure algorithms, no models)</td></tr>
-      <tr><td>Local adjustments</td><td>Radial and gradient filters, plus automatic subject and high-contrast selections</td></tr>
-      <tr><td>Plugin extension</td><td>One .py file is a plugin; 12 ship built in with adjustable parameters — drop it into plugins/</td></tr>
-      <tr><td>Default app</td><td>The install-complete page has a One-click Set Default button that registers every supported format. Windows 10 needs one confirmation; Windows 11 deep-links to the app page and confirms each format; full, viewer and large-screen editions stay independent.</td></tr>
-      <tr><td>Drag to open</td><td>Drop images or a folder onto the image area, toolbar, panel or status bar; multiple files open as files, a folder loads its first image; names with spaces, CJK characters or brackets work</td></tr>
-      <tr><td>Large-screen gestures</td><td>The large-screen edition supports pinch / Ctrl+wheel zoom and one-finger pan for touch screens and trackpads; macOS also gets native pinch</td></tr>
-      <tr><td>Large-screen brush</td><td>One tap in the bottom bar opens annotation: 6 colors, 4/10/20 sizes, area eraser, undo, clear; strokes stay pinned to the image and clear on image change</td></tr>
-      <tr><td>Windows 10</td><td>The window appears before drag and drop loads; a tkdnd failure only disables dropping, never startup; windows fit the work area, so 1366×768 at 125%/150% scaling no longer clips bottom controls</td></tr>
-      <tr><td>10 themes + outline</td><td>Dark, light, high contrast, charcoal, deep sea, forest, rose, nord, neon and warm paper; plus a 2px high-contrast outline that layers on any theme and follows its color.</td></tr>
-      <tr><td>Motion & feedback</td><td>Hover fades, press rebound, click ripples and state transitions can all be disabled; the switch itself is animated; when off, everything responds instantly</td></tr>
-      <tr><td>Right edit panel</td><td>Six category tabs (Adjust / Color / Detail / Effects / Presets / Tools); histogram and footer stay fixed; tools and history have their own tab; the 260px panel can be dragged wider.</td></tr>
-      <tr><td>Image info</td><td>File → Image info, or press I; shows dimensions, format, file size, path and EXIF, with copy.</td></tr>
-    </table>
+    <ul class="facts">
+      <li><span>Version</span><span>11.0.0</span></li>
+      <li><span>Platform</span><span>Windows x64</span></li>
+      <li><span>Install location</span><span>Non-system drive · one folder</span></li>
+      <li><span>Editor catalog</span><span>Data/Studio/recipes-v7.sqlite</span></li>
+      <li><span>Installer signing</span><span>Unsigned</span></li>
+    </ul>
   </section>
 
-  <section id="beauty">
-    <h2>Portrait retouching</h2>
-    <p class="cap" style="margin-top:0">Pure algorithms: no model files, no network, no uploads.</p>
-    <p class="cap" style="margin-top:0">9.16.1 fixes the large-screen Exit button being pushed off screen, changes brush size to 4/10/20 presets, and turns the eraser into an area eraser with a visible ring: only points inside the circle are removed, the two outside segments stay separate, and one drag creates a single undo step.</p>
-    <h3>Nine effects</h3>
-    <table>
-      <tr><td>Skin smoothing</td><td>Three-band smoothing keeps face shading, flattens only mid-frequency blotches and adds pore detail back</td></tr>
-      <tr><td>Brighten / even skin</td><td>Luma-curve brightening with automatic highlight rolloff; chroma evened separately</td></tr>
-      <tr><td>Blemish removal</td><td>DoG dark spots + Cr redness, area-filtered and repaired from nearby skin</td></tr>
-      <tr><td>Dark circles</td><td>Symmetric eye search; only dark under-eye areas are lifted, normal skin stays put</td></tr>
-      <tr><td>Teeth / lips</td><td>Adaptive red-green threshold around the mouth; teeth and lips are handled separately</td></tr>
-      <tr><td>Slim face / enlarge eyes</td><td>Slimming starts below the cheekbones; a skin-support mask keeps the background straight</td></tr>
-    </table>
-    <h3>One-click presets</h3>
-    <table>
-      <tr><td>Natural look</td><td>All zero</td></tr>
-      <tr><td>Natural</td><td>Smooth 24 · Blemish 20 · Teeth 10</td></tr>
-      <tr><td>Portrait</td><td>Smooth 42 · Blemish 40 · Eye care 28 · Slim 8</td></tr>
-      <tr><td>Influencer</td><td>Smooth 65 · Blemish 60 · Eye care 48 · Slim 25</td></tr>
-    </table>
-    <h3>Usage</h3>
-    <table>
-      <tr><td>Where</td><td>Adjust tab → Portrait retouch, or the Tools menu.</td></tr>
-      <tr><td>Before/after</td><td>Hold B to temporarily disable retouch; release to restore.</td></tr>
-      <tr><td>Status line</td><td>The panel header shows faces found, current values and whether it is skipped</td></tr>
-      <tr><td>Guards</td><td>Local masks protect the background; blemishes never turn into bright spots; tiny, flat, grayscale and extreme-ratio images are skipped automatically</td></tr>
-      <tr><td>大图</td><td>About 6.4 s for a full 12MP export; preview only computes the visible area</td></tr>
-    </table>
-    <p class="cap">Full parameter table and implementation notes in <a href="../README.md">README</a>  under “Portrait retouching”.</p>
-  </section>
-
-  </details>
-
-  <details class="blk">
-    <summary>9.16.1 · Plugin extension</summary>
-  <section id="plugins">
-    <h2>Plugins</h2>
-    <p class="cap" style="margin-top:0;margin-bottom:16px">A plugin is just a Python file. Drop it into plugins/ next to the program and hit Rescan — no registration, no restart.</p>
-    <table>
-      <tr><td>Write a plugin</td><td>Add a .py that defines run(img)</td></tr>
-      <tr><td>Input</td><td>img is a PIL.Image (RGB) with all adjustments applied</td></tr>
-      <tr><td>Output</td><td>Return a new PIL.Image, or None to skip</td></tr>
-      <tr><td>Metadata</td><td>PLUGIN_NAME / PLUGIN_DESC / PLUGIN_VERSION / PLUGIN_AUTHOR</td></tr>
-      <tr><td>Getting started</td><td>Use Plugins → New plugin to generate an annotated template</td></tr>
-    </table>
-  </section>
-
-  </details>
-
-  <details class="blk">
-    <summary>9.16.1 · Documentation</summary>
-  <section id="docs">
-    <h2>Documentation</h2>
-
-    <h3>Install</h3>
-    <table>
-      <tr><td class="grp" colspan="2">Windows</td></tr>
-      <tr><td>1</td><td>Download <code>Prism-Setup-9.16.1.exe</code> and double-click it</td></tr>
-      <tr><td>2</td><td>Choose install mode (per-user / extract in place) and location</td></tr>
-      <tr><td>3</td><td>Optionally create Start-menu and desktop shortcuts; it launches when done</td></tr>
-      <tr><td class="grp" colspan="2">macOS</td></tr>
-      <tr><td>1</td><td>Install Python 3:<a href="https://www.python.org/downloads/">python.org</a></td></tr>
-      <tr><td>2</td><td>Unzip, then double-click “启动 Prism.command”</td></tr>
-      <tr><td>3</td><td>If macOS cannot verify the developer: right-click → Open, or allow it under Privacy & Security</td></tr>
-      <tr><td class="grp" colspan="2">Linux</td></tr>
-      <tr><td>1</td><td>Install dependencies:<code>sudo apt install python3-tk python3-pil</code></td></tr>
-      <tr><td>2</td><td><code>chmod +x prism.sh &amp;&amp; ./prism.sh</code></td></tr>
-      <tr><td>3</td><td>Add to the app menu: put the folder in <code>/opt/Prism</code>, then copy <code>Prism.desktop</code> to <code>/usr/share/applications/</code></td></tr>
-    </table>
-
-    <h3>Shortcuts</h3>
-    <table>
-      <tr><td>← / →</td><td>Previous / next</td></tr>
-      <tr><td>+ / − / 1</td><td>Zoom in / out / 100%</td></tr>
-      <tr><td>F</td><td>Fit to window</td></tr>
-      <tr><td>R / Shift+R</td><td>Rotate clockwise / counter-clockwise</td></tr>
-      <tr><td>E</td><td>Show or hide the editing panel</td></tr>
-      <tr><td>C</td><td>Crop</td></tr>
-      <tr><td>G</td><td>Grid view</td></tr>
-      <tr><td>Ctrl+Z / Ctrl+Y</td><td>Undo / redo</td></tr>
-      <tr><td>Esc</td><td>Leave the current mode (does not quit)</td></tr>
-    </table>
-
-    <h3>Plugins</h3>
-    <table>
-      <tr><td>Where</td><td>In the program folder: <code>plugins/</code> (created on first run)</td></tr>
-      <tr><td>How to write</td><td>A single <code>.py</code> file defining <code>run(img)</code>; optionally declare <code>PARAMS</code> to get sliders automatically</td></tr>
-      <tr><td>Install</td><td>Drop the .py into plugins/, or use Plugins → Install from URL… with a download URL (SHA-256 optional)</td></tr>
-      <tr><td>Plugin marketplace</td><td>Official catalog index.json: browse, see installed/update status, install in one click; uses cache offline</td></tr>
-      <tr><td>Parameters</td><td>Each plugin's parameters are remembered and restored the next time you run it</td></tr>
-      <tr><td>Docs</td><td><a href="../plugin-guide.en.html">Plugin guide</a> · <a href="../plugin-api.en.html">Plugin API</a></td></tr>
-      <tr><td>How it works</td><td>Toolbar Plugins → Run; tweak parameters in the result window and save as</td></tr>
-      <tr><td>How many built in</td><td>12: Pixelate, Vintage film, Round avatar, White frame, Sharpen, Mono, Auto levels, Text, 16:9 crop, Tilt-shift, God rays, Glitch</td></tr>
-    </table>
-
-    <h3>FAQ</h3>
-    <details>
-      <summary>Windows shows “Unknown publisher” / SmartScreen blocks it</summary>
-      <p>The installer is unsigned. Click More info → Run anyway. The app does not use the network and needs no admin rights.</p>
-    </details>
-    <details>
-      <summary>Nothing happens on macOS</summary>
-      <p>First run in Terminal: <code>chmod +x "启动 Prism.command"</code>; if the developer is unverified, right-click → Open.</p>
-    </details>
-    <details>
-      <summary>Linux says tkinter is missing</summary>
-      <p>Tk is not installed:<code>sudo apt install python3-tk</code> (on Fedora use <code>python3-tkinter</code>).</p>
-    </details>
-    <details>
-      <summary>Full version vs viewer</summary>
-      <p>The viewer has no editing panel — only browsing, zoom, rotation, slideshow, filmstrip and grid, in a smaller package. Format support and rendering speed are identical.</p>
-    </details>
-    <details>
-      <summary>How do I make it the default image viewer?</summary>
-      <p>The One-click Set Default button on the install-complete page registers all image formats and opens the system confirmation page. You can also open Windows Settings → Apps → Default apps → 'Set defaults for applications', choose Prism (Prism 大屏版 for the large-screen edition) and click Set as default. Windows 10 can take over all registered image formats at once; Windows 11 requires confirming each format on the Prism app page. Windows does not allow an installer to change the default silently, so confirm it once.</p>
-      <p>Can motion be disabled? Yes. Turn off the switch in Settings → Motion & feedback. Buttons still work instantly, just without hover fades, rebound or ripples.</p>
-    </details>
-    <details>
-      <summary>Large screen vs viewer</summary>
-      <p>The large-screen edition is also viewer-only, but with a bottom toolbar, bigger buttons, two-finger zoom, three brush sizes and an area eraser, no app shortcuts; it fills the work area on startup so the bottom bar stays on screen, suiting showrooms, meeting rooms, touch screens and long-running displays. The viewer keeps the top toolbar and shortcuts for everyday desktop use.</p>
-    </details>
-    <details>
-      <summary>Why not system fullscreen</summary>
-      <p>F11 fullscreen renders incorrectly on some machines, so Prism uses a compatible mode: borderless maximise with Esc to leave.</p>
-    </details>
-
-    <p class="cap">Full Markdown docs: <a href="../README.md">README.md</a>。</p>
-  </section>
-
-  </details>
-
-  <details class="blk">
-    <summary>9.16.1 · Download, verification & FAQ</summary>
-  <section id="classic-download">
-    <h2>Download & install</h2>
-    <p class="cap"><a href="#download">↑ Prism 10.0.1 · Download</a></p>
-    <table>
-      <tr><td class="grp" colspan="2">Windows</td></tr>
-      <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Setup-9.16.1.exe" download>Full installer</a></td>
-          <td>40.7 MB · 含修图面板与插件</td></tr>
-      <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Viewer-Setup-9.16.1.exe" download>Viewer only (installer)</a></td>
-          <td>40.6 MB · 与完整版同样装法，含开始菜单与桌面快捷方式</td></tr>
-      <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Viewer-9.16.1.zip" download>Viewer only (portable)</a></td>
-          <td>30.6 MB · unzip and run, no registry writes</td></tr>
-      <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-Setup-9.16.1.exe" download>Large-screen installer</a></td>
-          <td>40.6 MB · 底部大按钮 · 无快捷键 · 纯看图，适合展陈/大屏</td></tr>
-      <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-BigScreen-9.16.1.zip" download>Large-screen (portable)</a></td>
-          <td>30.6 MB · unzip and run, no registry writes</td></tr>
-      <tr><td class="grp" colspan="2">macOS / Linux</td></tr>
-      <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-macOS-9.16.1.zip" download>macOS package</a></td>
-          <td>256 KB · 源码运行，需 Python 3 + Pillow</td></tr>
-      <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Linux-9.16.1.zip" download>Linux package</a></td>
-          <td>256 KB · 带 .desktop，需 python3-tk</td></tr>
-      <tr><td class="grp" colspan="2">Requirements (Windows)</td></tr>
-      <tr><td>OS</td><td>Windows 10 / 11 (64-bit)</td></tr>
-      <tr><td>Runtime</td><td>None — works out of the box</td></tr>
-      <tr><td>Disk usage</td><td>About 75 MB</td></tr>
-      <tr><td>Privileges</td><td>Standard user, no admin</td></tr>
-      <tr><td>Install steps</td><td>Double-click → choose mode and location → launch</td></tr>
-    </table>
-  </section>
-
-    <div id="known" style="margin:14px 0 4px;padding:12px 14px;border-left:3px solid #d9a441;background:rgba(217,164,65,.08);border-radius:6px">
-      <p class="cap" style="margin:0 0 6px"><strong>Three things before you download</strong></p>
-      <p class="cap" style="margin:0">1. The installer is unsigned, so Windows may show SmartScreen — see “Safe bypass” below.</p>
-      <p class="cap" style="margin:0">2. Fullscreen is a compatible mode (borderless maximise, Esc to exit), not system fullscreen.</p>
-      <p class="cap" style="margin:0">3. macOS and Linux are source packages — no prebuilt .app or AppImage.</p>
-      <p class="cap" style="margin:0">4. Windows 10 won't open: try the portable zip first; if the window still doesn't appear, run Prism.exe --safe-mode and check %TEMP%\prism_boot.log.</p>
+  <section class="feature" id="studio">
+    <div class="feature-copy">
+      <p class="eyebrow">01 / STUDIO</p>
+      <h2>Studio<br>digital darkroom</h2>
+      <p>From the first RAW reading to the last colour version. Exposure, curves, HSL, LUTs, crop, portraits, and 24 film stocks stay in one darkroom.</p>
+      <ul>
+        <li><b>24 film stocks</b>, from Portrait 160 to Sepia 100; boxes and contact sheets open in a right-hand drawer.</li>
+        <li><b>Catalog and virtual copies</b> without moving originals; browsing, filtering, and selection live in the right-hand tools.</li>
+        <li><b>Local edits and output</b>: masks, retouching, computational photography, batch delivery, and client proofing remain.</li>
+        <li><b>Reproducible</b>: recipes stay in Data/Studio, so colour and crop return when you reopen a photograph.</li>
+      </ul>
     </div>
-    <p class="cap" style="margin-top:10px"><strong>Portable</strong>：<a href="https://github.com/11ly322/Prism/releases/download/v9.16.1/Prism-Portable-9.16.1.zip">Prism-Portable-9.16.1.zip</a> (full version, unzip and run — no registry, no Start-menu entry)</p>
-    <h3>How to bypass SmartScreen safely</h3>
-    <p class="cap" style="margin-top:0">The installer is unsigned, so Windows shows “Windows protected your PC”. Verify the file first, then decide:</p>
-    <ol class="cap" style="margin:0 0 10px 18px;padding:0">
-      <li>Check SHA-256 in PowerShell:<br><code>Get-FileHash .\Prism-Setup-9.16.1.exe -Algorithm SHA256</code><br>Compare it digit by digit with the SHA-256 above.</li>
-      <li>Match → double-click the installer and click More info.</li>
-      <li>Once the publisher shows “Unknown publisher” and the hash matches, click Run anyway.</li>
-      <li>Mismatch → delete it and download again.</li>
-    </ol>
-    <p class="cap" style="margin-top:0">If you prefer not to run unsigned binaries, use the portable zip above or run from source:
-    <code>python src/Prism.pyw</code>。</p>
-  <section id="verify">
-    <h2>Certificate & checksum</h2>
-    <table>
-      <tr><td class="grp" colspan="2">Site certificate</td></tr>
-      <tr><td>Protocol</td><td>HTTPS (redirect enforced, no plaintext)</td></tr>
-      <tr><td>Subject</td><td><code>*.github.io</code></td></tr>
-      <tr><td>Issuer</td><td>Let&#39;s Encrypt (issued and renewed automatically by GitHub Pages)</td></tr>
-      <tr><td>Valid until</td><td>2026-12-30</td></tr>
-      <tr><td class="grp" colspan="2">Installer checksum</td></tr>
-      <tr><td>File</td><td>Prism-Setup-9.16.1.exe</td></tr>
-      <tr><td>SHA-256</td><td><code>A914AD58BA5709F65FCD04E243276B59AD19DA19400C6CB2F80BCDAF8668EA43</code></td></tr>
-    </table>
-    <p class="cap">After downloading, compare with <code>certutil -hashfile FILE SHA256</code> (Windows) or <code>shasum -a 256 FILE</code> (macOS/Linux).</p>
+    <div class="feature-media">
+      <figure class="shot"><img src="../shots/studio-adjust.png" width="1440" height="900" alt="Prism 11 Studio adjust screen screenshot"><figcaption><b>Adjust page and right drawer</b><span>Studio</span></figcaption></figure>
+      <figure class="shot"><img src="../shots/catalog-drawer.png" width="1180" height="856" alt="Prism 11 tool drawer screenshot"><figcaption><b>Tool drawer</b><span>Studio</span></figcaption></figure>
+    </div>
   </section>
 
-  </details>
+  <section class="feature reverse" id="stage">
+    <div class="feature-copy">
+      <p class="eyebrow">02 / BIGSCREEN</p>
+      <h2>BigScreen<br>presentations</h2>
+      <p>Put the photograph on the large screen, not the toolbar. Presenting, annotation, and boards share one quiet main bar.</p>
+      <ul>
+        <li><b>64 black pages and 64 white pages</b>, each with its own undo; export page by page before quitting.</li>
+        <li><b>Annotation</b>: lines, arrows, rectangles, ellipses, pens, highlighters, and erase; export marks together with the photograph.</li>
+        <li><b>Touch and proofing</b>: two-finger pan and zoom, timed pages, and a comparison flow that sends work from the catalog to the screen.</li>
+      </ul>
+    </div>
+    <div class="feature-media">
+      <figure class="shot"><img src="../shots/stage-workbench.png" width="1440" height="900" alt="Prism 11 BigScreen workbench screenshot"><figcaption><b>BigScreen workbench</b><span>BigScreen</span></figcaption></figure>
+      <figure class="shot"><img src="../shots/stage-present.png" width="1440" height="900" alt="Prism 11 BigScreen presentation screenshot"><figcaption><b>Presentation and annotation</b><span>BigScreen</span></figcaption></figure>
+    </div>
+  </section>
 
-  <footer>
-    <div><a href="#download">Prism 10.0.1</a> · Classic 9.16.1 · minimalist image viewer · <a href="https://github.com/11ly322/Prism/blob/v9.16.1/CHANGELOG.md" style="color:inherit;text-decoration:underline">Full changelog</a> · <a href="https://afdian.com/a/pis01" target="_blank" rel="noopener">Afdian</a></div>
-    <div><a href="#docs">Documentation</a></div>
-  </footer>
-</div>
+  <section class="install" id="download">
+    <div>
+      <p class="eyebrow">03 / INSTALL</p>
+      <h2>One folder.<br>That is the install.</h2>
+      <p>Setup asks for a separate folder on a fixed drive that is not the system drive. The default is Prism11 on the first non-C fixed drive. It writes no registry entries, no AppData, and no Start menu or desktop shortcuts. Upgrades keep Data; uninstall keeps it by default too.</p>
+      <ul class="facts" style="margin-top:20px">
+        <li><span>Setup</span><span>Prism-11.0.0-Setup-x64.exe</span></li>
+        <li><span>Silent install</span><span>/S /Dir="D:\Prism11"</span></li>
+        <li><span>Uninstall</span><span>Keeps Data by default; /Purge removes it</span></li>
+      </ul>
+    </div>
+    <div>
+      <div class="tree">Prism11/
+  Studio/                     Studio 11.0.0
+  BigScreen/                  BigScreen 11.0.0
+  Data/Studio/                settings, catalog, backups
+  Data/BigScreen/
+  Data/Temp/  Data/Cache/
+  Licenses/
+  Start Prism Studio.cmd
+  Start Prism BigScreen.cmd
+  Uninstall-Prism11.exe
+  INSTALL.txt</div>
+      <table class="download-table">
+        <thead><tr><th>File</th><th>What it is</th><th></th></tr></thead>
+        <tbody>
+          <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-Setup-x64.exe">Prism-11.0.0-Setup-x64.exe</a></td><td>Setup (recommended) · 260.6 MiB</td><td><a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-Setup-x64.exe">Download</a></td></tr>
+          <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-Portable-x64.zip">Prism-11.0.0-Portable-x64.zip</a></td><td>Portable ZIP · 260.7 MiB</td><td><a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-Portable-x64.zip">Download</a></td></tr>
+          <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-source.zip">Prism-11.0.0-source.zip</a></td><td>Studio + BigScreen source · 54.8 MiB</td><td><a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-source.zip">Download</a></td></tr>
+          <tr><td><a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/SHA256SUMS.txt">SHA256SUMS.txt</a></td><td>SHA-256 for every asset</td><td><a href="https://github.com/11ly322/Prism/releases/download/v11.0.0/SHA256SUMS.txt">Download</a></td></tr>
+        </tbody>
+      </table>
+      <p class="note" style="margin-top:14px">The installer is unsigned. Use PowerShell Get-FileHash or shasum to compare with SHA256SUMS.txt. Windows file pickers may update the system recent-files list; that is system behaviour.</p>
+    </div>
+  </section>
 
-<script>
-/* 记住每个大板块的展开/收起状态，下次访问保持 */
-(function(){
-  var KEY = 'prism.blocks', state = {};
-  try { state = JSON.parse(localStorage.getItem(KEY) || '{}') || {}; } catch (e) {}
-  var blocks = document.querySelectorAll('details.blk');
-  for (var i = 0; i < blocks.length; i++) {
-    (function (b) {
-      var title = (b.querySelector('summary') || {}).textContent || ('b' + i);
-      title = title.trim();
-      if (state[title] === true) { b.setAttribute('open', ''); }
-      b.addEventListener('toggle', function () {
-        state[title] = b.hasAttribute('open');
-        try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) {}
-      });
-    })(blocks[i]);
-  }
-})();
-</script>
-<script>
-/* demo-drag：按住圆点左右拖动，比较调色前后 */
-(function(){
-  var box = document.querySelector('#demo .demo');
-  if (!box) return;
-  var dragging = false;
-  function setPos(clientX) {
-    var r = box.getBoundingClientRect();
-    var t = (clientX - r.left) / Math.max(1, r.width);
-    t = Math.max(0, Math.min(1, t));
-    box.style.setProperty('--pos', (t * 100).toFixed(2) + '%');
-  }
-  box.addEventListener('pointerdown', function (e) {
-    dragging = true;
-    if (box.setPointerCapture) { try { box.setPointerCapture(e.pointerId); } catch (err) {} }
-    setPos(e.clientX);
-    e.preventDefault();
-  });
-  box.addEventListener('pointermove', function (e) { if (dragging) { setPos(e.clientX); } });
-  box.addEventListener('pointerup', function () { dragging = false; });
-  box.addEventListener('pointercancel', function () { dragging = false; });
-  box.addEventListener('pointerleave', function () { dragging = false; });
-  box.addEventListener('keydown', function (e) {
-    var cur = parseFloat(box.style.getPropertyValue('--pos')) || 52;
-    if (e.key === 'ArrowLeft') { cur = Math.max(0, cur - 4); }
-    else if (e.key === 'ArrowRight') { cur = Math.min(100, cur + 4); }
-    else { return; }
-    box.style.setProperty('--pos', cur.toFixed(2) + '%');
-    e.preventDefault();
-  });
-  box.tabIndex = 0;
-})();
-</script>
+  <section class="motion" id="motion">
+    <p class="eyebrow">04 / MOTION</p>
+    <h2>Motion explains state. Nothing else.</h2>
+    <div class="motion-grid">
+      <div class="motion-copy">
+        <p>A launch fade, a staggered workbench entrance, button press feedback, right-hand drawers sliding in, and theme colour transitions. Everything runs for 150–300 ms on OutCubic, with no springs, clicks, bounces, or looping flicker. Turn off Motion in the app to reach the end state immediately.</p>
+        <p style="margin-top:14px"><a href="https://github.com/11ly322/Prism/blob/main/studio11/MOTION.md">Read the full desktop motion table and 24 interaction mappings</a></p>
+      </div>
+      <ul class="motion-list">
+        <li><b>240 ms · OutCubic</b>Launch veil and wordmark entrance</li>
+        <li><b>300 ms · OutCubic</b>Staggered workbench panels</li>
+        <li><b>150 ms · OutCubic</b>Button / slider / star feedback</li>
+        <li><b>260 ms · OutCubic</b>Tool and film detail drawers</li>
+        <li><b>220 ms · OutCubic</b>Graphite / Titanium switch</li>
+        <li><b>160 ms · OutCubic</b>Export and status toast</li>
+      </ul>
+    </div>
+  </section>
 
+  <div class="archive">
+    <span>Need an older release?</span>
+    <span><a href="https://github.com/11ly322/Prism/releases/tag/v9.16.1">Prism 9.16.1</a> &nbsp;·&nbsp; <a href="https://github.com/11ly322/Prism/releases/tag/v10.0.1">Prism 10.0.1</a> &nbsp;·&nbsp; <a href="../plugin-guide.en.html">Plugin guide</a></span>
+  </div>
+</main>
 
-<button class="totop" id="totop" aria-label="Back to top" title="Back to top">↑</button>
-<script>
-/* 回到顶部 + 导航高亮 + 首次访问按浏览器语言选择 */
-(function(){
-  var btn = document.getElementById('totop');
-  if (btn) {
-    window.addEventListener('scroll', function(){
-      btn.classList.toggle('show', window.scrollY > 700);
-    }, {passive: true});
-    btn.addEventListener('click', function(){ window.scrollTo({top:0, behavior:'auto'}); });
-  }
-  var links = document.querySelectorAll('nav.menu a[href^="#"]');
-  if (!links.length || !('IntersectionObserver' in window)) { return; }
-  var map = {};
-  for (var i = 0; i < links.length; i++) {
-    var id = links[i].getAttribute('href').slice(1);
-    var sec = document.getElementById(id);
-    if (sec) { map[id] = links[i]; }
-  }
-  var io = new IntersectionObserver(function(entries){
-    entries.forEach(function(e){
-      var a = map[e.target.id];
-      if (!a) { return; }
-      if (e.isIntersecting) {
-        for (var k in map) { map[k].style.color = ''; }
-        a.style.color = 'var(--fg)';
-      }
-    });
-  }, {rootMargin: '-45% 0px -50% 0px'});
-  for (var id in map) { io.observe(document.getElementById(id)); }
-})();
-</script>
-<script src="../darkroom.js"></script>
+<footer class="wrap">
+  <div class="footer-inner">
+    <span>Prism is a local Windows desktop tool. MIT licence; Noto Sans SC and IBM Plex fonts are SIL OFL, Lucide icons are ISC.</span>
+    <div class="footer-links">
+      <a href="https://github.com/11ly322/Prism">GitHub</a><a href="https://github.com/11ly322/Prism/releases/tag/v11.0.0">Release notes</a><a href="https://github.com/11ly322/Prism/blob/main/studio11/README.md">README</a><a href="https://afdian.com/a/pis01" target="_blank" rel="noopener">Support on Afdian</a>
+    </div>
+  </div>
+</footer>
 </body>
 </html>

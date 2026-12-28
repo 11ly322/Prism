@@ -4,6 +4,18 @@
 > 已一并改为 Prism，功能与时间线不变。代码里的 QPEApp / _QpeSlider 等内部
 > 标识符与旧配置迁移路径保持原名，改动会破坏兼容。
 
+## v11.0.0 · Prism 11 正式版（2026-12-29）
+
+[下载安装包](https://github.com/11ly322/Prism/releases/download/v11.0.0/Prism-11.0.0-Setup-x64.exe) · [便携 ZIP、源码与校验值](https://github.com/11ly322/Prism/releases/tag/v11.0.0) · [官网](https://11ly322.github.io/Prism/) · [动效参数表](https://github.com/11ly322/Prism/blob/main/studio11/MOTION.md)
+
+- **Studio / BigScreen 新界面基线**：Studio 为「工作台 / 图库 / 调整 / 胶片」一级导航，BigScreen 为「工作台 / 展示 / 画板」；高级工具和胶片详情统一收进右侧抽屉，导出/设置、光线分析、LUT 共用右侧面板。
+- **原版两套配色**：石墨与钛银；界面使用 Noto Sans SC、IBM Plex Sans、IBM Plex Mono（OFL）和 Lucide 图标（ISC）。
+- **单文件夹安装**：Setup 只允许非系统盘上的独立文件夹，默认 `D:\Prism11`；不写注册表、AppData、开始菜单或桌面快捷方式，不登记默认应用。升级保留 Data，卸载默认也保留；`/S /Dir="D:\Prism11"` 可静默安装。
+- **桌面动效**：启动渐显、工作台两栏 300 ms 错峰入场、按钮/滑杆/星标反馈、右侧抽屉 260 ms 滑入、主题色 150–220 ms 过渡、Toast 160 ms；全部 OutCubic，应用内「动效」可关闭。不重新引入弹簧、回弹、3D 倾斜、光晕或循环闪烁。
+- **功能保留**：RAW/浮动管线、曝光、曲线、HSL、三色轮、LUT、裁切、YuNet 人像与修复、24 款胶片及 Carton、批量配方、图库虚拟副本、局部蒙版、底片、计算摄影、批量交付、客户选片、联机与扩展、系统中心；BigScreen 触控、标注与黑白板各 64 页。
+- **范围说明**：本轮只做现有桌面界面的动效，不新增登录/注册、引导页、移动端信息流、底部导航、下拉刷新等移动 App 功能；24 项交互中没有桌面落点的条目在 `studio11/MOTION.md` 中逐项标注。
+- **发布**：`studio11/` 为 11.0.0 源码；旧 10.0.1 源码仍在 `studio10/`，9.16.1 保留在历史 tag。
+
 ## v10.0.1 · Windows x64 安装包（2026-12-28）
 
 [下载安装包](https://github.com/11ly322/Prism/releases/download/v10.0.1/Prism-10.0.1-Setup-x64.exe) · [便携版、源码与校验值](https://github.com/11ly322/Prism/releases/tag/v10.0.1)

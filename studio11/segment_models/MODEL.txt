@@ -1,0 +1,23 @@
+PPHumanSeg (OpenCV Zoo, March 2023, full precision ONNX)
+Copyright (c) 2021 PaddlePaddle Authors. All Rights Reserved.
+License: Apache-2.0. The unmodified full license is in LICENSE beside this file.
+OpenCV Zoo's model README states: "All files in this directory are licensed under [Apache 2.0 License](./LICENSE)."
+https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/human_segmentation_pphumanseg/README.md#license
+
+Source: OpenCV Zoo's port of PaddleHub PPHumanSeg
+Repository revision: 48b10fa505aeb51fbd127fc60a5c660040e823b7
+Original model (unchanged): human_segmentation_pphumanseg_2023mar.onnx
+https://media.githubusercontent.com/media/opencv/opencv_zoo/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/human_segmentation_pphumanseg/human_segmentation_pphumanseg_2023mar.onnx
+Original bytes: 6163938
+Original SHA256 (verified against the upstream Git LFS pointer):
+552d8a984054e59b5d773d24b9b12022b22046ceb2bbc4c9aaeaceb36a9ddf24
+https://api.github.com/repos/opencv/opencv_zoo/git/blobs/d2921c1d7c27bda1392de7b4dd8b599ab42fb8fc
+
+Original license:
+https://github.com/opencv/opencv_zoo/blob/48b10fa505aeb51fbd127fc60a5c660040e823b7/models/human_segmentation_pphumanseg/LICENSE
+LICENSE SHA256: d9cf3b547fa4232fb9285f2db52e909f10f00781aaf64a6d0bb90c55149f1363
+
+Use: offline person/background semantic segmentation. The model takes a 192x192
+RGB image normalized to [-1, 1]. The person channel is a probability, not an
+alpha matte or a guarantee of human presence. Small subjects, fine edges and
+person-like shapes in an empty scene may be misclassified. Review before use.

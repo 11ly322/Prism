@@ -1,0 +1,39 @@
+/* GENERATED from Prism design/tokens.json. Do not hand-edit. */
+:root {
+  --surface-canvas: oklch(19.1% 0.0043 264.47);
+  --surface-panel: oklch(26.46% 0.0057 271.2);
+  --surface-field: oklch(21.8% 0.006 271.13);
+  --surface-key: oklch(32.85% 0.0076 264.46);
+  --surface-hover: oklch(38.57% 0.0094 260.72);
+  --ink-primary: oklch(92.83% 0.0013 286.37);
+  --ink-secondary: oklch(74.67% 0.0079 260.73);
+  --hairline: oklch(35.96% 0.0074 264.48);
+  --control-border: oklch(35.96% 0.0074 264.48);
+  --accent-copper: oklch(71.88% 0.177 33.29);
+  --accent-quiet: oklch(33.65% 0.0313 28.01);
+  --danger: oklch(62.34% 0.2018 33.13);
+  --success: oklch(74.67% 0.0079 260.73);
+  --accent-ink: oklch(100.0% 0.0 89.88);
+  --surface-chrome: oklch(23.52% 0.0059 271.16);
+  --track: oklch(46.22% 0.0096 253.92);
+  --text-caption: clamp(10px, 11.0px + 0.12vw, 12px);
+  --text-ui: clamp(11.75px, 12.875px + 0.16vw, 14px);
+  --text-title: clamp(17px, 19.5px + 0.3vw, 22px);
+  --text-data: clamp(11.5px, 12.75px + 0.1vw, 14px);
+  --space-0: 4px;
+  --space-1: 8px;
+  --space-2: 12px;
+  --space-3: 16px;
+  --space-4: 24px;
+  --space-5: 32px;
+  --space-6: 48px;
+  --radius-control: 8px;
+  --radius-panel: 10px;
+  --radius-viewport: 12px;
+  --motion-quick: 100ms;
+  --motion-standard: 140ms;
+  --motion-drawer: 180ms;
+  --font-ui: "Noto Sans SC", "IBM Plex Sans", "Microsoft YaHei UI", sans-serif;
+  --font-display: "IBM Plex Sans", "Noto Sans SC", sans-serif;
+  --font-data: "IBM Plex Mono", "Cascadia Mono", monospace;
+}

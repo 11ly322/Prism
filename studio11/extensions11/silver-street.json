@@ -1,0 +1,7 @@
+{
+  "api": 1,
+  "id": "silver-street",
+  "name": "街拍 · 银盐黑白",
+  "version": "1.0.0",
+  "params": {"saturation": -100, "contrast": 19, "highlights": -14, "blacks": -7}
+}

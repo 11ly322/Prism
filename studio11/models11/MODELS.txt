@@ -1,0 +1,62 @@
+Prism 11 / PatchNet v1 — origin and redistribution
+
+All three ONNX files and the generator are original Prism project artifacts,
+covered by the project MIT license reproduced below. No pretrained weights,
+external training images, network calls or third-party model code were used.
+Source: Prism11/models11/train.py (included in the source distribution).
+Training: Python 3.12, numpy 2.5.5, opencv-python-headless 4.13.0.92.
+In an empty working folder, run python -B <path>/train.py clean and then
+python -B <path>/train.py x2. Floating-point results may vary by platform.
+
+SHA-256 of the actual distributed weights (ONNX opset 12):
+4b226b29ea243d76b2f21c18fa5cd3dc84b91046b16a240eb0cbd7e822772fd8  patchnet-clean.onnx  16476 bytes
+f921a049a95aff2c9a0c7d9f4d1e21f47684e83cc548c6dc2c2b6442480d74e5  patchnet-x2.onnx     16872 bytes
+
+f1e39f9ff8579ea0be6fb87c15ab646ccf0379923a7d64e839d1b1c9b1cb3f14  patchnet-bayer.onnx  16476 bytes
+
+All: fully convolutional 7x7 / 48 ReLU, 1x1 / 32 ReLU, 1x1 linear residual.
+
+Bayer (experimental) only: python -B <path>/train.py bayer 12000
+One normalized CFA phase at a time before demosaic; NCHW float32 input
+sqrt(max(0, min(1, (raw-black)/(white-black))) + 0.0025). Synthetic linear
+exposure, signal-dependent Poisson counts and Gaussian read noise. Seed 13243,
+12000 updates of 384 patches. RMS is not calibrated to a particular camera.
+Same holdout procedure below in variance-stabilized space: MSE ratio 0.454938.
+Runtime correction subtracts DC bias and attenuates strong gradients; output
+is developed 16-bit RGB TIFF, not a new RAW. Only 2x2 RGB Bayer is supported.
+
+Clean and X2 only:
+Input NCHW float32 luminance in [0,1], one channel; use reflect halo 3.
+Clean predicts a correction to the noisy center sample. X2 predicts four
+corrections to the LR sample in row-major 2x2 order (pixel shuffle outside
+network). Chroma is processed separately using classical methods. Not a RAW
+sensor model and not a semantic or generative reconstruction system.
+
+Data: procedural ramps, edges, curves, corners, periodic and stochastic texture;
+Gaussian noise or 2x2 area downsampling. Separate seeds 13241 / 13242, Adam,
+9000 updates of 384 synthetic patches each. OpenCV DNN verified against numpy.
+Synthetic holdout of 256 patches, seed 741: output MSE divided by uncorrected
+noisy / nearest-neighbor MSE = 0.292145 (clean), 0.104243 (x2). These are sanity
+checks only, not a benchmark on photographs or a claim of real detail recovery.
+
+MIT License
+
+Copyright (c) 2025 Prism contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

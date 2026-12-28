@@ -26,7 +26,7 @@ from PySide6.QtCore import QStandardPaths
 from tempfile import NamedTemporaryFile
 
 ROOT = Path(__file__).resolve().parent
-EXT = 'jpg jpeg jpe png apng gif webp bmp tif tiff mpo ico avif'.split() + sorted(EXTENSIONS)
+EXT = 'jpg jpeg jpe jfif png apng gif webp bmp tif tiff mpo ico avif'.split() + sorted(EXTENSIONS)
 
 
 def export_snapshot(path, frame, recipe, destination, revision, options=None):

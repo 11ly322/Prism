@@ -2,7 +2,7 @@
 
 # コード署名（Windows）
 
-> Prism 10.0.0 の Studio と BigScreen は未署名の Windows x64 ポータブル版です。配布ページの SHA256SUMS.txt で照合してください。以下のインストーラーと署名スクリプトの説明は旧版向けです。 [v10.0.0](https://github.com/11ly322/Prism/releases/tag/v10.0.0)
+> Prism 10.0.1 の Windows x64 インストーラーと Studio、BigScreen のポータブル版はいずれも未署名です。配布ページの SHA256SUMS.txt で照合してください。以下のインストーラーと署名スクリプトの説明は旧版向けです。 [v10.0.1](https://github.com/11ly322/Prism/releases/tag/v10.0.1)
 
 **現状**：リリース版は未署名のため、Windows SmartScreen が「不明な発行元」と表示します。
 これは不具合ではなく、コード署名証明書が必要です。このページでは購入するものと、

@@ -1,4 +1,4 @@
-# 贡献指南 · Prism 10.0.0
+# 贡献指南 · Prism 10.0.1
 
 当前正式版是 `studio10/` 下的 Studio 与 BigScreen。请注明产品、Windows 版本、显卡、显示缩放、复现步骤和期望结果。人像或 RAW 问题请提供有权分享的脱敏样片，不要提交本机照片库、个人设置或构建产物。
 
@@ -21,7 +21,7 @@ python check_touch.py
 
 - 修改图像管线时，对照预览与导出，检查透明通道、动图帧号和 RAW 位深。改动编辑字段时验证旧库迁移、撤销及批量胶片隔离。
 - 修改交互时，检查石墨与钛银、紧凑窗口、高 DPI、关闭动效和触控。运行 `python main.py` 或 `python main.py --bigscreen` 做人工检查。
-- 发布时分别执行 `python build.py Studio` 和 `python build.py BigScreen`，核对原生依赖、模型与许可。同步双端版本、两份 README 与 CHANGELOG、三语主页及 GitHub Release 下载地址。详见 [Studio 与 BigScreen 开发说明](studio10/README.md)。
+- 发布时进入 `studio10/`（源码 ZIP 解压后为 `Prism101/`），依次执行 `python build.py Studio`、`python build.py BigScreen`，确认上层 `Release101/` 中两款 EXE 齐全后再执行 `python build_setup.py`。核对原生依赖、模型与许可，验证单选、双选、仅解压、快捷方式、打开方式登记和卸载。同步双端版本、两份 README 与 CHANGELOG、三语主页及 GitHub Release 下载地址。详见 [Studio 与 BigScreen 开发说明](studio10/README.md)。
 
 ## 经典版 9.16.1 维护
 

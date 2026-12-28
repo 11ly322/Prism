@@ -129,7 +129,7 @@ Item {
                 color: tone.selected
                 Text {
                     anchors.centerIn: parent
-                    text: "10.0.0"
+                    text: "10.0.1"
                     font.pixelSize: 12
                     font.weight: Font.Medium
                     color: root.accent

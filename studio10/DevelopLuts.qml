@@ -4,7 +4,7 @@ import QtQuick.Layouts
 Window {
     id: dialog
     LabPalette { id: tone }
-    title: 'Prism 10 Studio · 10.0.0   /   LUT 浏览器'
+    title: 'Prism 10 Studio · 10.0.1   /   LUT 浏览器'
     width: 860; height: 610; minimumWidth: 580; minimumHeight: 420
     visible: false; modality: Qt.WindowModal; color: tone.base
     Connections { target: looks; function onOpened() { dialog.show(); dialog.raise(); dialog.requestActivate() } }

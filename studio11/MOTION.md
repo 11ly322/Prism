@@ -86,4 +86,4 @@
 - 胶片详情探针：`opening progress≈0.71 → opened 1.0 → closing 0.28 → closed false`，无 QML warning
 - QML warning 监听：0 条
 
-本轮没有重新打包安装器；`Release11UI` 中的安装包是动效改动前的构建。需要发版时按 `build.py` → `build_setup.py` 重新生成。
+已随 v11.0.0 正式版打包发布；`Release11UI` 中的 Setup / Portable / source 与 GitHub v11.0.0 资产一致。后续构建按 `build.py` → `build_setup.py` 重新生成。
